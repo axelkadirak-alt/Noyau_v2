@@ -230,9 +230,10 @@ async def register(user_data: UserCreate):
     
     token = create_jwt_token(user_id, user_data.email, user_data.user_type)
     
-    user_response = {k: v for k, v in user_doc.items() if k != "password"}
+    # Get user without _id and password fields to avoid serialization issues
+    created_user = await db.users.find_one({"user_id": user_id}, {"_id": 0, "password": 0})
     
-    return {"token": token, "user": user_response}
+    return {"token": token, "user": created_user}
 
 @api_router.post("/auth/login")
 async def login(credentials: UserLogin):
