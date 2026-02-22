@@ -1,15 +1,18 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request, Response
+from fastapi.security import HTTPBearer
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
-
+from datetime import datetime, timezone, timedelta
+import bcrypt
+import jwt
+import httpx
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,52 +22,663 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# JWT Configuration
+JWT_SECRET = os.environ.get('JWT_SECRET', 'fresh-b2b-secret-key-2024')
+JWT_ALGORITHM = "HS256"
+JWT_EXPIRATION_HOURS = 24 * 7  # 7 days
+
+# Create the main app
+app = FastAPI(title="Fresh B2B - API", version="1.0.0")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Security
+security = HTTPBearer(auto_error=False)
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# ===================== MODELS =====================
+
+class UserBase(BaseModel):
+    email: EmailStr
+    name: str
+    phone: Optional[str] = None
     
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+    name: str
+    phone: Optional[str] = None
+    user_type: str  # "fournisseur" or "supermarche"
+    company_name: str
+    address: Optional[str] = None
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
 
-# Add your routes to the router instead of directly to app
+class User(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    user_id: str
+    email: str
+    name: str
+    phone: Optional[str] = None
+    user_type: str
+    company_name: str
+    address: Optional[str] = None
+    picture: Optional[str] = None
+    created_at: datetime
+
+class ProductCreate(BaseModel):
+    name: str
+    category: str
+    price_ht: float
+    price_promo: Optional[float] = None
+    stock: int
+    photo_url: Optional[str] = None
+    moq: int = 1  # Minimum Order Quantity
+    origin: Optional[str] = None
+    description: Optional[str] = None
+
+class Product(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    product_id: str
+    supplier_id: str
+    name: str
+    category: str
+    price_ht: float
+    price_promo: Optional[float] = None
+    stock: int
+    photo_url: Optional[str] = None
+    moq: int = 1
+    origin: Optional[str] = None
+    description: Optional[str] = None
+    created_at: datetime
+    updated_at: datetime
+
+class OrderItemCreate(BaseModel):
+    product_id: str
+    quantity: int
+    price_unit: float
+
+class OrderCreate(BaseModel):
+    supplier_id: str
+    items: List[OrderItemCreate]
+    notes: Optional[str] = None
+
+class OrderItem(BaseModel):
+    product_id: str
+    product_name: str
+    quantity: int
+    price_unit: float
+    total: float
+
+class Order(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    order_id: str
+    order_number: str
+    buyer_id: str
+    buyer_name: str
+    supplier_id: str
+    supplier_name: str
+    items: List[OrderItem]
+    total_ht: float
+    status: str  # "en_attente", "confirmee", "livree", "annulee"
+    notes: Optional[str] = None
+    created_at: datetime
+    updated_at: datetime
+
+class StoreCreate(BaseModel):
+    name: str
+    address: str
+    phone: Optional[str] = None
+
+class Store(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    store_id: str
+    owner_id: str
+    name: str
+    address: str
+    phone: Optional[str] = None
+    created_at: datetime
+
+# ===================== AUTH HELPERS =====================
+
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+
+def verify_password(password: str, hashed: str) -> bool:
+    return bcrypt.checkpw(password.encode('utf-8'), hashed.encode('utf-8'))
+
+def create_jwt_token(user_id: str, email: str, user_type: str) -> str:
+    payload = {
+        "user_id": user_id,
+        "email": email,
+        "user_type": user_type,
+        "exp": datetime.now(timezone.utc) + timedelta(hours=JWT_EXPIRATION_HOURS)
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+def decode_jwt_token(token: str) -> dict:
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expiré")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token invalide")
+
+async def get_current_user(request: Request) -> dict:
+    # Check cookie first
+    session_token = request.cookies.get("session_token")
+    if session_token:
+        session = await db.user_sessions.find_one({"session_token": session_token}, {"_id": 0})
+        if session:
+            expires_at = session.get("expires_at")
+            if isinstance(expires_at, str):
+                expires_at = datetime.fromisoformat(expires_at)
+            if expires_at.tzinfo is None:
+                expires_at = expires_at.replace(tzinfo=timezone.utc)
+            if expires_at > datetime.now(timezone.utc):
+                user = await db.users.find_one({"user_id": session["user_id"]}, {"_id": 0})
+                if user:
+                    return user
+    
+    # Check Authorization header
+    auth_header = request.headers.get("Authorization")
+    if auth_header and auth_header.startswith("Bearer "):
+        token = auth_header.split(" ")[1]
+        try:
+            payload = decode_jwt_token(token)
+            user = await db.users.find_one({"user_id": payload["user_id"]}, {"_id": 0})
+            if user:
+                return user
+        except:
+            pass
+    
+    raise HTTPException(status_code=401, detail="Non authentifié")
+
+# ===================== AUTH ROUTES =====================
+
+@api_router.post("/auth/register")
+async def register(user_data: UserCreate):
+    # Check if user exists
+    existing = await db.users.find_one({"email": user_data.email})
+    if existing:
+        raise HTTPException(status_code=400, detail="Cet email est déjà utilisé")
+    
+    user_id = f"user_{uuid.uuid4().hex[:12]}"
+    hashed_pw = hash_password(user_data.password)
+    
+    user_doc = {
+        "user_id": user_id,
+        "email": user_data.email,
+        "password": hashed_pw,
+        "name": user_data.name,
+        "phone": user_data.phone,
+        "user_type": user_data.user_type,
+        "company_name": user_data.company_name,
+        "address": user_data.address,
+        "picture": None,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.users.insert_one(user_doc)
+    
+    token = create_jwt_token(user_id, user_data.email, user_data.user_type)
+    
+    user_response = {k: v for k, v in user_doc.items() if k != "password"}
+    
+    return {"token": token, "user": user_response}
+
+@api_router.post("/auth/login")
+async def login(credentials: UserLogin):
+    user = await db.users.find_one({"email": credentials.email}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
+    
+    if not verify_password(credentials.password, user["password"]):
+        raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
+    
+    token = create_jwt_token(user["user_id"], user["email"], user["user_type"])
+    
+    user_response = {k: v for k, v in user.items() if k != "password"}
+    
+    return {"token": token, "user": user_response}
+
+@api_router.post("/auth/session")
+async def create_session(request: Request, response: Response):
+    """Exchange session_id for session_token (Google OAuth)"""
+    body = await request.json()
+    session_id = body.get("session_id")
+    
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id requis")
+    
+    # Call Emergent Auth to get user data
+    async with httpx.AsyncClient() as client_http:
+        auth_response = await client_http.get(
+            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            headers={"X-Session-ID": session_id}
+        )
+    
+    if auth_response.status_code != 200:
+        raise HTTPException(status_code=401, detail="Session invalide")
+    
+    auth_data = auth_response.json()
+    email = auth_data.get("email")
+    name = auth_data.get("name")
+    picture = auth_data.get("picture")
+    session_token = auth_data.get("session_token")
+    
+    # Find or create user
+    existing_user = await db.users.find_one({"email": email}, {"_id": 0})
+    
+    if existing_user:
+        user_id = existing_user["user_id"]
+        # Update user info
+        await db.users.update_one(
+            {"user_id": user_id},
+            {"$set": {"name": name, "picture": picture}}
+        )
+        user = await db.users.find_one({"user_id": user_id}, {"_id": 0})
+    else:
+        # Create new user (default to supermarche)
+        user_id = f"user_{uuid.uuid4().hex[:12]}"
+        user = {
+            "user_id": user_id,
+            "email": email,
+            "name": name,
+            "picture": picture,
+            "user_type": "supermarche",
+            "company_name": name,
+            "phone": None,
+            "address": None,
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.users.insert_one(user)
+    
+    # Store session
+    expires_at = datetime.now(timezone.utc) + timedelta(days=7)
+    await db.user_sessions.insert_one({
+        "user_id": user_id,
+        "session_token": session_token,
+        "expires_at": expires_at.isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    
+    # Set cookie
+    response.set_cookie(
+        key="session_token",
+        value=session_token,
+        httponly=True,
+        secure=True,
+        samesite="none",
+        path="/",
+        max_age=7 * 24 * 60 * 60
+    )
+    
+    user_response = {k: v for k, v in user.items() if k != "password"}
+    return {"user": user_response}
+
+@api_router.get("/auth/me")
+async def get_me(user: dict = Depends(get_current_user)):
+    user_response = {k: v for k, v in user.items() if k not in ["password", "_id"]}
+    return user_response
+
+@api_router.post("/auth/logout")
+async def logout(request: Request, response: Response):
+    session_token = request.cookies.get("session_token")
+    if session_token:
+        await db.user_sessions.delete_one({"session_token": session_token})
+    
+    response.delete_cookie(key="session_token", path="/")
+    return {"message": "Déconnexion réussie"}
+
+@api_router.put("/auth/profile")
+async def update_profile(request: Request, user: dict = Depends(get_current_user)):
+    body = await request.json()
+    allowed_fields = ["name", "phone", "company_name", "address", "user_type"]
+    update_data = {k: v for k, v in body.items() if k in allowed_fields}
+    
+    if update_data:
+        await db.users.update_one(
+            {"user_id": user["user_id"]},
+            {"$set": update_data}
+        )
+    
+    updated_user = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "password": 0})
+    return updated_user
+
+# ===================== PRODUCTS ROUTES =====================
+
+@api_router.post("/products", response_model=Product)
+async def create_product(product: ProductCreate, user: dict = Depends(get_current_user)):
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Seuls les fournisseurs peuvent créer des produits")
+    
+    product_id = f"prod_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    
+    product_doc = {
+        "product_id": product_id,
+        "supplier_id": user["user_id"],
+        **product.model_dump(),
+        "created_at": now,
+        "updated_at": now
+    }
+    
+    await db.products.insert_one(product_doc)
+    return Product(**product_doc)
+
+@api_router.get("/products")
+async def get_products(
+    supplier_id: Optional[str] = None,
+    category: Optional[str] = None,
+    search: Optional[str] = None
+):
+    query = {}
+    if supplier_id:
+        query["supplier_id"] = supplier_id
+    if category:
+        query["category"] = category
+    if search:
+        query["name"] = {"$regex": search, "$options": "i"}
+    
+    products = await db.products.find(query, {"_id": 0}).to_list(1000)
+    return products
+
+@api_router.get("/products/{product_id}")
+async def get_product(product_id: str):
+    product = await db.products.find_one({"product_id": product_id}, {"_id": 0})
+    if not product:
+        raise HTTPException(status_code=404, detail="Produit non trouvé")
+    return product
+
+@api_router.put("/products/{product_id}")
+async def update_product(product_id: str, product: ProductCreate, user: dict = Depends(get_current_user)):
+    existing = await db.products.find_one({"product_id": product_id}, {"_id": 0})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Produit non trouvé")
+    
+    if existing["supplier_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Non autorisé")
+    
+    update_data = {
+        **product.model_dump(),
+        "updated_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.products.update_one({"product_id": product_id}, {"$set": update_data})
+    updated = await db.products.find_one({"product_id": product_id}, {"_id": 0})
+    return updated
+
+@api_router.delete("/products/{product_id}")
+async def delete_product(product_id: str, user: dict = Depends(get_current_user)):
+    existing = await db.products.find_one({"product_id": product_id}, {"_id": 0})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Produit non trouvé")
+    
+    if existing["supplier_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Non autorisé")
+    
+    await db.products.delete_one({"product_id": product_id})
+    return {"message": "Produit supprimé"}
+
+@api_router.get("/categories")
+async def get_categories():
+    categories = await db.products.distinct("category")
+    return categories
+
+@api_router.get("/my-products")
+async def get_my_products(user: dict = Depends(get_current_user)):
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    products = await db.products.find({"supplier_id": user["user_id"]}, {"_id": 0}).to_list(1000)
+    return products
+
+# ===================== ORDERS ROUTES =====================
+
+async def generate_order_number():
+    today = datetime.now(timezone.utc).strftime("%Y%m%d")
+    count = await db.orders.count_documents({"order_number": {"$regex": f"^CMD-{today}"}})
+    return f"CMD-{today}-{str(count + 1).zfill(4)}"
+
+@api_router.post("/orders")
+async def create_order(order: OrderCreate, user: dict = Depends(get_current_user)):
+    if user["user_type"] != "supermarche":
+        raise HTTPException(status_code=403, detail="Seuls les supermarchés peuvent passer des commandes")
+    
+    # Get supplier info
+    supplier = await db.users.find_one({"user_id": order.supplier_id}, {"_id": 0})
+    if not supplier:
+        raise HTTPException(status_code=404, detail="Fournisseur non trouvé")
+    
+    # Build order items with product names
+    order_items = []
+    total_ht = 0
+    
+    for item in order.items:
+        product = await db.products.find_one({"product_id": item.product_id}, {"_id": 0})
+        if not product:
+            raise HTTPException(status_code=404, detail=f"Produit {item.product_id} non trouvé")
+        
+        item_total = item.quantity * item.price_unit
+        order_items.append({
+            "product_id": item.product_id,
+            "product_name": product["name"],
+            "quantity": item.quantity,
+            "price_unit": item.price_unit,
+            "total": item_total
+        })
+        total_ht += item_total
+    
+    order_id = f"order_{uuid.uuid4().hex[:12]}"
+    order_number = await generate_order_number()
+    now = datetime.now(timezone.utc).isoformat()
+    
+    order_doc = {
+        "order_id": order_id,
+        "order_number": order_number,
+        "buyer_id": user["user_id"],
+        "buyer_name": user["company_name"],
+        "supplier_id": order.supplier_id,
+        "supplier_name": supplier["company_name"],
+        "items": order_items,
+        "total_ht": total_ht,
+        "status": "en_attente",
+        "notes": order.notes,
+        "created_at": now,
+        "updated_at": now
+    }
+    
+    await db.orders.insert_one(order_doc)
+    return order_doc
+
+@api_router.get("/orders")
+async def get_orders(user: dict = Depends(get_current_user)):
+    if user["user_type"] == "fournisseur":
+        query = {"supplier_id": user["user_id"]}
+    else:
+        query = {"buyer_id": user["user_id"]}
+    
+    orders = await db.orders.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return orders
+
+@api_router.get("/orders/{order_id}")
+async def get_order(order_id: str, user: dict = Depends(get_current_user)):
+    order = await db.orders.find_one({"order_id": order_id}, {"_id": 0})
+    if not order:
+        raise HTTPException(status_code=404, detail="Commande non trouvée")
+    
+    # Check access
+    if order["buyer_id"] != user["user_id"] and order["supplier_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Non autorisé")
+    
+    return order
+
+@api_router.put("/orders/{order_id}/status")
+async def update_order_status(order_id: str, request: Request, user: dict = Depends(get_current_user)):
+    body = await request.json()
+    new_status = body.get("status")
+    
+    if new_status not in ["en_attente", "confirmee", "livree", "annulee"]:
+        raise HTTPException(status_code=400, detail="Statut invalide")
+    
+    order = await db.orders.find_one({"order_id": order_id}, {"_id": 0})
+    if not order:
+        raise HTTPException(status_code=404, detail="Commande non trouvée")
+    
+    # Only supplier can update status (except cancel)
+    if new_status != "annulee" and order["supplier_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Non autorisé")
+    
+    # Buyer can only cancel
+    if new_status == "annulee" and order["buyer_id"] != user["user_id"] and order["supplier_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Non autorisé")
+    
+    await db.orders.update_one(
+        {"order_id": order_id},
+        {"$set": {"status": new_status, "updated_at": datetime.now(timezone.utc).isoformat()}}
+    )
+    
+    updated = await db.orders.find_one({"order_id": order_id}, {"_id": 0})
+    return updated
+
+# ===================== DASHBOARD / STATS =====================
+
+@api_router.get("/dashboard/stats")
+async def get_dashboard_stats(user: dict = Depends(get_current_user)):
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    supplier_id = user["user_id"]
+    
+    # Get all orders for this supplier
+    orders = await db.orders.find({"supplier_id": supplier_id}, {"_id": 0}).to_list(1000)
+    
+    # Calculate stats
+    total_ca = sum(o["total_ht"] for o in orders if o["status"] != "annulee")
+    orders_pending = len([o for o in orders if o["status"] == "en_attente"])
+    orders_confirmed = len([o for o in orders if o["status"] == "confirmee"])
+    orders_delivered = len([o for o in orders if o["status"] == "livree"])
+    
+    # Today's stats
+    today = datetime.now(timezone.utc).date().isoformat()
+    today_orders = [o for o in orders if o["created_at"][:10] == today]
+    ca_today = sum(o["total_ht"] for o in today_orders if o["status"] != "annulee")
+    
+    # This week
+    week_start = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    week_orders = [o for o in orders if o["created_at"] >= week_start]
+    ca_week = sum(o["total_ht"] for o in week_orders if o["status"] != "annulee")
+    
+    # This month
+    month_start = datetime.now(timezone.utc).replace(day=1).isoformat()
+    month_orders = [o for o in orders if o["created_at"] >= month_start]
+    ca_month = sum(o["total_ht"] for o in month_orders if o["status"] != "annulee")
+    
+    # Top products
+    product_sales = {}
+    for order in orders:
+        if order["status"] != "annulee":
+            for item in order["items"]:
+                pid = item["product_id"]
+                if pid not in product_sales:
+                    product_sales[pid] = {"name": item["product_name"], "quantity": 0, "revenue": 0}
+                product_sales[pid]["quantity"] += item["quantity"]
+                product_sales[pid]["revenue"] += item["total"]
+    
+    top_products = sorted(product_sales.values(), key=lambda x: x["revenue"], reverse=True)[:5]
+    
+    # Active clients
+    active_clients = len(set(o["buyer_id"] for o in orders))
+    
+    return {
+        "total_ca": total_ca,
+        "ca_today": ca_today,
+        "ca_week": ca_week,
+        "ca_month": ca_month,
+        "orders_pending": orders_pending,
+        "orders_confirmed": orders_confirmed,
+        "orders_delivered": orders_delivered,
+        "orders_total": len(orders),
+        "top_products": top_products,
+        "active_clients": active_clients
+    }
+
+@api_router.get("/dashboard/clients")
+async def get_clients(user: dict = Depends(get_current_user)):
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    # Get unique buyers from orders
+    orders = await db.orders.find({"supplier_id": user["user_id"]}, {"_id": 0}).to_list(1000)
+    
+    client_stats = {}
+    for order in orders:
+        buyer_id = order["buyer_id"]
+        if buyer_id not in client_stats:
+            client_stats[buyer_id] = {
+                "buyer_id": buyer_id,
+                "buyer_name": order["buyer_name"],
+                "orders_count": 0,
+                "total_spent": 0,
+                "last_order": order["created_at"]
+            }
+        client_stats[buyer_id]["orders_count"] += 1
+        if order["status"] != "annulee":
+            client_stats[buyer_id]["total_spent"] += order["total_ht"]
+        if order["created_at"] > client_stats[buyer_id]["last_order"]:
+            client_stats[buyer_id]["last_order"] = order["created_at"]
+    
+    return list(client_stats.values())
+
+# ===================== SUPPLIERS LIST =====================
+
+@api_router.get("/suppliers")
+async def get_suppliers():
+    suppliers = await db.users.find(
+        {"user_type": "fournisseur"},
+        {"_id": 0, "password": 0}
+    ).to_list(1000)
+    return suppliers
+
+# ===================== EXPORT (MOCK) =====================
+
+@api_router.post("/export/google-sheets")
+async def export_to_google_sheets(user: dict = Depends(get_current_user)):
+    """Mock export to Google Sheets - simulates the export process"""
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    # Get orders
+    orders = await db.orders.find({"supplier_id": user["user_id"]}, {"_id": 0}).to_list(1000)
+    
+    # Simulate export
+    export_data = {
+        "exported_at": datetime.now(timezone.utc).isoformat(),
+        "orders_count": len(orders),
+        "sheet_url": "https://docs.google.com/spreadsheets/d/mock-sheet-id",
+        "status": "success",
+        "message": "Export simulé avec succès. En production, les données seraient envoyées vers Google Sheets via n8n."
+    }
+    
+    return export_data
+
+# ===================== HEALTH CHECK =====================
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Fresh B2B API - Bienvenue!", "version": "1.0.0"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/health")
+async def health_check():
+    return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -72,17 +686,10 @@ app.include_router(api_router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
