@@ -373,6 +373,8 @@ async def create_product(product: ProductCreate, user: dict = Depends(get_curren
     }
     
     await db.products.insert_one(product_doc)
+    # Remove _id added by MongoDB before creating response
+    product_doc.pop("_id", None)
     return Product(**product_doc)
 
 @api_router.get("/products")
