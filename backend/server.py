@@ -498,6 +498,8 @@ async def create_order(order: OrderCreate, user: dict = Depends(get_current_user
     }
     
     await db.orders.insert_one(order_doc)
+    # Remove _id added by MongoDB before returning
+    order_doc.pop("_id", None)
     return order_doc
 
 @api_router.get("/orders")
