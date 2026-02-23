@@ -42,6 +42,7 @@ export default function Predictions() {
   const [history, setHistory] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
     fetchPredictions();
@@ -68,6 +69,25 @@ export default function Predictions() {
     await fetchPredictions();
     setRefreshing(false);
     toast.success("Prédictions actualisées");
+  };
+
+  const handleGenerate = async () => {
+    setGenerating(true);
+    try {
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const response = await axios.post(`${API}/predictions/generate`, {}, { headers, withCredentials: true });
+      toast.success(response.data.message);
+      
+      // Wait a bit then refresh
+      setTimeout(async () => {
+        await fetchPredictions();
+        setGenerating(false);
+      }, 5000);
+    } catch (error) {
+      console.error("Error generating predictions:", error);
+      toast.error(error.response?.data?.detail || "Erreur lors de la génération");
+      setGenerating(false);
+    }
   };
 
   const getTrendIcon = (trend) => {
