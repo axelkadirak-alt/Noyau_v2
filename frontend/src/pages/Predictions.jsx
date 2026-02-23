@@ -157,15 +157,35 @@ export default function Predictions() {
               Anticipez vos ventes avec l'intelligence artificielle
             </p>
           </div>
-          <Button 
-            onClick={handleRefresh} 
-            disabled={refreshing}
-            className="btn-outline"
-            data-testid="refresh-predictions-btn"
-          >
-            <RefreshCw className={`w-5 h-5 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
-            Actualiser
-          </Button>
+          <div className="flex gap-3">
+            <Button 
+              onClick={handleGenerate} 
+              disabled={generating}
+              className="btn-primary"
+              data-testid="generate-predictions-btn"
+            >
+              {generating ? (
+                <>
+                  <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
+                  Génération...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Générer
+                </>
+              )}
+            </Button>
+            <Button 
+              onClick={handleRefresh} 
+              disabled={refreshing}
+              className="btn-outline"
+              data-testid="refresh-predictions-btn"
+            >
+              <RefreshCw className={`w-5 h-5 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
+              Actualiser
+            </Button>
+          </div>
         </div>
 
         {/* Main Prediction Cards */}
