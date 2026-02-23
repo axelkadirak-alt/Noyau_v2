@@ -16,6 +16,7 @@ import Products from "./pages/Products";
 import ProductForm from "./pages/ProductForm";
 import Clients from "./pages/Clients";
 import Stats from "./pages/Stats";
+import Predictions from "./pages/Predictions";
 import Profile from "./pages/Profile";
 import AuthCallback from "./pages/AuthCallback";
 
