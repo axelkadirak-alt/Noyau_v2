@@ -895,6 +895,42 @@ async def get_prediction_history(
         "actuals": weekly_actual
     }
 
+@api_router.post("/predictions/generate")
+async def trigger_prediction_generation(user: dict = Depends(get_current_user)):
+    """Trigger n8n workflow to generate new predictions"""
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    if not N8N_PREDICTIONS_WEBHOOK:
+        raise HTTPException(status_code=503, detail="Webhook de prédictions non configuré")
+    
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client_http:
+            response = await client_http.post(
+                N8N_PREDICTIONS_WEBHOOK,
+                json={
+                    "supplier_id": user["user_id"],
+                    "supplier_name": user.get("company_name", ""),
+                    "trigger": "manual",
+                    "timestamp": datetime.now(timezone.utc).isoformat()
+                }
+            )
+            
+            if response.status_code == 200:
+                return {
+                    "status": "success",
+                    "message": "Génération des prédictions lancée. Actualisez dans quelques secondes."
+                }
+            else:
+                logger.error(f"n8n predictions webhook error: {response.status_code}")
+                return {
+                    "status": "error",
+                    "message": "Erreur lors du déclenchement. Réessayez."
+                }
+    except Exception as e:
+        logger.error(f"Error triggering predictions: {e}")
+        raise HTTPException(status_code=500, detail="Erreur de connexion au service de prédictions")
+
 # ===================== HEALTH CHECK =====================
 
 @api_router.get("/")
