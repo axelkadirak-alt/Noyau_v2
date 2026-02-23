@@ -694,24 +694,54 @@ async def get_suppliers():
     ).to_list(1000)
     return suppliers
 
-# ===================== EXPORT (MOCK) =====================
+# ===================== EXPORT (n8n Integration) =====================
 
 @api_router.post("/export/google-sheets")
 async def export_to_google_sheets(user: dict = Depends(get_current_user)):
-    """Mock export to Google Sheets - simulates the export process"""
+    """Export orders to Google Sheets via n8n webhook"""
     if user["user_type"] != "fournisseur":
         raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
     
     # Get orders
     orders = await db.orders.find({"supplier_id": user["user_id"]}, {"_id": 0}).to_list(1000)
     
-    # Simulate export
+    # Send each order to n8n for Google Sheets
+    exported_count = 0
+    if N8N_WEBHOOK_URL:
+        for order in orders:
+            try:
+                items_str = "; ".join([
+                    f"{item['product_name']} x{item['quantity']} ({item['total']}€)"
+                    for item in order.get("items", [])
+                ])
+                
+                payload = {
+                    "order_number": order.get("order_number"),
+                    "buyer_name": order.get("buyer_name"),
+                    "supplier_name": order.get("supplier_name"),
+                    "total_ht": order.get("total_ht"),
+                    "status": order.get("status"),
+                    "items": items_str,
+                    "items_count": len(order.get("items", [])),
+                    "notes": order.get("notes") or "",
+                    "created_at": order.get("created_at"),
+                    "event_type": "export_batch"
+                }
+                
+                async with httpx.AsyncClient(timeout=10.0) as client_http:
+                    response = await client_http.post(N8N_WEBHOOK_URL, json=payload)
+                    if response.status_code == 200:
+                        exported_count += 1
+            except Exception as e:
+                logger.error(f"Error exporting order {order.get('order_number')}: {e}")
+    
     export_data = {
         "exported_at": datetime.now(timezone.utc).isoformat(),
         "orders_count": len(orders),
-        "sheet_url": "https://docs.google.com/spreadsheets/d/mock-sheet-id",
-        "status": "success",
-        "message": "Export simulé avec succès. En production, les données seraient envoyées vers Google Sheets via n8n."
+        "exported_count": exported_count,
+        "webhook_configured": bool(N8N_WEBHOOK_URL),
+        "status": "success" if exported_count > 0 or not N8N_WEBHOOK_URL else "partial",
+        "message": f"{exported_count} commande(s) envoyée(s) vers Google Sheets via n8n." if N8N_WEBHOOK_URL else "Webhook n8n non configuré."
     }
     
     return export_data
