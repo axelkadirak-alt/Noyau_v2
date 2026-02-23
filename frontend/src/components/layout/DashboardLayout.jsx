@@ -7,6 +7,7 @@ import {
   ClipboardList, 
   Users, 
   BarChart3,
+  Brain,
   User,
   LogOut,
   Menu,
@@ -28,6 +29,7 @@ export const DashboardLayout = ({ children }) => {
         { path: "/orders", label: "Commandes", icon: ClipboardList },
         { path: "/clients", label: "Clients", icon: Users },
         { path: "/stats", label: "Statistiques", icon: BarChart3 },
+        { path: "/predictions", label: "Prédictions IA", icon: Brain },
       ]
     : [
         { path: "/dashboard", label: "Accueil", icon: LayoutDashboard },
