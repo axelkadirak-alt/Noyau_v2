@@ -454,6 +454,40 @@ async def generate_order_number():
     count = await db.orders.count_documents({"order_number": {"$regex": f"^CMD-{today}"}})
     return f"CMD-{today}-{str(count + 1).zfill(4)}"
 
+async def send_order_to_n8n(order_data: dict):
+    """Send order data to n8n webhook for Google Sheets integration"""
+    if not N8N_WEBHOOK_URL:
+        logger.info("N8N_WEBHOOK_URL not configured, skipping webhook")
+        return
+    
+    try:
+        # Prepare items as readable string
+        items_str = "; ".join([
+            f"{item['product_name']} x{item['quantity']} ({item['total']}€)"
+            for item in order_data.get("items", [])
+        ])
+        
+        payload = {
+            "order_number": order_data.get("order_number"),
+            "buyer_name": order_data.get("buyer_name"),
+            "supplier_name": order_data.get("supplier_name"),
+            "total_ht": order_data.get("total_ht"),
+            "status": order_data.get("status"),
+            "items": items_str,
+            "items_count": len(order_data.get("items", [])),
+            "notes": order_data.get("notes") or "",
+            "created_at": order_data.get("created_at"),
+            "event_type": "new_order"
+        }
+        
+        async with httpx.AsyncClient(timeout=10.0) as client_http:
+            response = await client_http.post(N8N_WEBHOOK_URL, json=payload)
+            logger.info(f"n8n webhook response: {response.status_code}")
+            return response.status_code == 200
+    except Exception as e:
+        logger.error(f"Error sending to n8n: {e}")
+        return False
+
 @api_router.post("/orders")
 async def create_order(order: OrderCreate, user: dict = Depends(get_current_user)):
     if user["user_type"] != "supermarche":
@@ -505,6 +539,10 @@ async def create_order(order: OrderCreate, user: dict = Depends(get_current_user
     await db.orders.insert_one(order_doc)
     # Remove _id added by MongoDB before returning
     order_doc.pop("_id", None)
+    
+    # Send to n8n webhook (non-blocking)
+    await send_order_to_n8n(order_doc)
+    
     return order_doc
 
 @api_router.get("/orders")
