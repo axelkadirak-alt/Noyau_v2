@@ -776,6 +776,124 @@ async def export_to_google_sheets(user: dict = Depends(get_current_user)):
     
     return export_data
 
+# ===================== PREDICTIONS =====================
+
+@api_router.post("/predictions/webhook")
+async def receive_prediction_webhook(request: Request):
+    """Webhook to receive predictions from n8n AI analysis"""
+    try:
+        data = await request.json()
+        
+        # Validate required fields
+        supplier_id = data.get("supplier_id")
+        if not supplier_id:
+            raise HTTPException(status_code=400, detail="supplier_id requis")
+        
+        prediction_id = f"pred_{uuid.uuid4().hex[:12]}"
+        now = datetime.now(timezone.utc).isoformat()
+        
+        prediction_doc = {
+            "prediction_id": prediction_id,
+            "supplier_id": supplier_id,
+            "period": data.get("period", "week"),
+            "start_date": data.get("start_date", now[:10]),
+            "end_date": data.get("end_date", now[:10]),
+            "predicted_ca": float(data.get("predicted_ca", 0)),
+            "predicted_orders": int(data.get("predicted_orders", 0)),
+            "top_products": data.get("top_products", []),
+            "alerts": data.get("alerts", []),
+            "trends": data.get("trends", []),
+            "confidence_score": float(data.get("confidence_score", 0.7)),
+            "ai_insights": data.get("ai_insights"),
+            "created_at": now
+        }
+        
+        await db.predictions.insert_one(prediction_doc)
+        prediction_doc.pop("_id", None)
+        
+        logger.info(f"Prediction received for supplier {supplier_id}: {prediction_id}")
+        return {"status": "success", "prediction_id": prediction_id}
+    
+    except Exception as e:
+        logger.error(f"Error receiving prediction: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/predictions")
+async def get_predictions(user: dict = Depends(get_current_user)):
+    """Get predictions for the current supplier"""
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    predictions = await db.predictions.find(
+        {"supplier_id": user["user_id"]},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(50)
+    
+    return predictions
+
+@api_router.get("/predictions/latest")
+async def get_latest_prediction(user: dict = Depends(get_current_user)):
+    """Get the latest prediction for the current supplier"""
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    prediction = await db.predictions.find_one(
+        {"supplier_id": user["user_id"]},
+        {"_id": 0},
+        sort=[("created_at", -1)]
+    )
+    
+    if not prediction:
+        # Return default/empty prediction
+        return {
+            "prediction_id": None,
+            "period": "week",
+            "predicted_ca": 0,
+            "predicted_orders": 0,
+            "top_products": [],
+            "alerts": [],
+            "trends": [],
+            "confidence_score": 0,
+            "ai_insights": "Aucune prédiction disponible. Configurez le workflow n8n pour générer des prédictions.",
+            "created_at": None
+        }
+    
+    return prediction
+
+@api_router.get("/predictions/history")
+async def get_prediction_history(
+    user: dict = Depends(get_current_user),
+    limit: int = 10
+):
+    """Get prediction history with actual vs predicted comparison"""
+    if user["user_type"] != "fournisseur":
+        raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
+    
+    predictions = await db.predictions.find(
+        {"supplier_id": user["user_id"]},
+        {"_id": 0}
+    ).sort("created_at", -1).limit(limit).to_list(limit)
+    
+    # Get actual orders for comparison
+    orders = await db.orders.find(
+        {"supplier_id": user["user_id"], "status": {"$ne": "annulee"}},
+        {"_id": 0}
+    ).to_list(1000)
+    
+    # Calculate actual CA per week for comparison
+    weekly_actual = {}
+    for order in orders:
+        week = order["created_at"][:10]  # Just date for simplicity
+        if week not in weekly_actual:
+            weekly_actual[week] = {"ca": 0, "orders": 0}
+        weekly_actual[week]["ca"] += order["total_ht"]
+        weekly_actual[week]["orders"] += 1
+    
+    return {
+        "predictions": predictions,
+        "actuals": weekly_actual
+    }
+
 # ===================== HEALTH CHECK =====================
 
 @api_router.get("/")
