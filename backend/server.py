@@ -27,6 +27,9 @@ JWT_SECRET = os.environ.get('JWT_SECRET', 'fresh-b2b-secret-key-2024')
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24 * 7  # 7 days
 
+# n8n Webhook Configuration
+N8N_WEBHOOK_URL = os.environ.get('N8N_WEBHOOK_URL')
+
 # Create the main app
 app = FastAPI(title="Fresh B2B - API", version="1.0.0")
 
