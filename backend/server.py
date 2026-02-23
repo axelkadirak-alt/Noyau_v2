@@ -148,6 +148,36 @@ class Store(BaseModel):
     phone: Optional[str] = None
     created_at: datetime
 
+# ===================== PREDICTION MODELS =====================
+
+class PredictionCreate(BaseModel):
+    period: str  # "day", "week", "month"
+    start_date: str
+    end_date: str
+    predicted_ca: float
+    predicted_orders: int
+    top_products: List[dict]  # [{"name": "...", "predicted_qty": 100, "confidence": 0.85}]
+    alerts: List[dict]  # [{"type": "low_stock", "product": "...", "message": "..."}]
+    trends: List[dict]  # [{"category": "...", "trend": "up/down", "percentage": 15}]
+    confidence_score: float  # 0-1
+    ai_insights: Optional[str] = None  # GPT analysis text
+
+class Prediction(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    prediction_id: str
+    supplier_id: str
+    period: str
+    start_date: str
+    end_date: str
+    predicted_ca: float
+    predicted_orders: int
+    top_products: List[dict]
+    alerts: List[dict]
+    trends: List[dict]
+    confidence_score: float
+    ai_insights: Optional[str] = None
+    created_at: str
+
 # ===================== AUTH HELPERS =====================
 
 def hash_password(password: str) -> str:
