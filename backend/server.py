@@ -31,7 +31,10 @@ JWT_EXPIRATION_HOURS = 24 * 7  # 7 days
 
 # n8n Webhook Configuration
 N8N_WEBHOOK_URL = os.environ.get('N8N_WEBHOOK_URL')
-N8N_PREDICTIONS_WEBHOOK = os.environ.get('N8N_PREDICTIONS_WEBHOOK')
+
+# OpenAI Configuration
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY')
+openai_client = AsyncOpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
 
 # Create the main app
 app = FastAPI(title="Fresh B2B - API", version="1.0.0")
