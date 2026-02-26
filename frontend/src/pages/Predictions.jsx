@@ -76,16 +76,19 @@ export default function Predictions() {
     try {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const response = await axios.post(`${API}/predictions/generate`, {}, { headers, withCredentials: true });
-      toast.success(response.data.message);
       
-      // Wait a bit then refresh
-      setTimeout(async () => {
+      if (response.data.prediction) {
+        setPrediction(response.data.prediction);
+        toast.success("Prédictions IA générées avec succès!");
+      } else {
+        toast.success(response.data.message);
+        // Refresh to get the new prediction
         await fetchPredictions();
-        setGenerating(false);
-      }, 5000);
+      }
     } catch (error) {
       console.error("Error generating predictions:", error);
       toast.error(error.response?.data?.detail || "Erreur lors de la génération");
+    } finally {
       setGenerating(false);
     }
   };
