@@ -901,40 +901,149 @@ async def get_prediction_history(
     }
 
 @api_router.post("/predictions/generate")
-async def trigger_prediction_generation(user: dict = Depends(get_current_user)):
-    """Trigger n8n workflow to generate new predictions"""
+async def generate_predictions_with_ai(user: dict = Depends(get_current_user)):
+    """Generate predictions using OpenAI GPT based on order history"""
     if user["user_type"] != "fournisseur":
         raise HTTPException(status_code=403, detail="Réservé aux fournisseurs")
     
-    if not N8N_PREDICTIONS_WEBHOOK:
-        raise HTTPException(status_code=503, detail="Webhook de prédictions non configuré")
+    if not openai_client:
+        raise HTTPException(status_code=503, detail="OpenAI non configuré")
     
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client_http:
-            response = await client_http.post(
-                N8N_PREDICTIONS_WEBHOOK,
-                json={
-                    "supplier_id": user["user_id"],
-                    "supplier_name": user.get("company_name", ""),
-                    "trigger": "manual",
-                    "timestamp": datetime.now(timezone.utc).isoformat()
+        # Get order history for this supplier
+        orders = await db.orders.find(
+            {"supplier_id": user["user_id"], "status": {"$ne": "annulee"}},
+            {"_id": 0}
+        ).sort("created_at", -1).to_list(200)
+        
+        if len(orders) < 3:
+            raise HTTPException(status_code=400, detail="Pas assez de données (minimum 3 commandes)")
+        
+        # Prepare data summary for GPT
+        total_ca = sum(o["total_ht"] for o in orders)
+        unique_clients = len(set(o["buyer_id"] for o in orders))
+        
+        # Product stats
+        product_stats = {}
+        for order in orders:
+            for item in order.get("items", []):
+                name = item["product_name"]
+                if name not in product_stats:
+                    product_stats[name] = {"qty": 0, "revenue": 0}
+                product_stats[name]["qty"] += item["quantity"]
+                product_stats[name]["revenue"] += item["total"]
+        
+        top_products = sorted(product_stats.items(), key=lambda x: x[1]["revenue"], reverse=True)[:5]
+        
+        # Daily CA for trend analysis
+        daily_ca = {}
+        for order in orders:
+            date = order["created_at"][:10]
+            daily_ca[date] = daily_ca.get(date, 0) + order["total_ht"]
+        
+        # Build prompt
+        data_summary = f"""
+Données de ventes pour {user.get('company_name', 'le fournisseur')}:
+- Commandes totales: {len(orders)}
+- CA total: {total_ca:.2f}€
+- Clients uniques: {unique_clients}
+- Valeur moyenne commande: {total_ca/len(orders):.2f}€
+- Top 5 produits: {json.dumps([{"name": p[0], "qty": p[1]["qty"], "revenue": p[1]["revenue"]} for p in top_products], ensure_ascii=False)}
+- CA par jour (derniers jours): {json.dumps(dict(list(daily_ca.items())[-14:]), ensure_ascii=False)}
+"""
+        
+        # Call GPT
+        response = await openai_client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": """Tu es un analyste de données expert pour un grossiste alimentaire ethnique en France (halal, afro, asiatique). 
+Tu analyses les données de ventes et génères des prédictions précises.
+Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans backticks."""
+                },
+                {
+                    "role": "user",
+                    "content": f"""{data_summary}
+
+Génère une prédiction pour la SEMAINE PROCHAINE. Réponds avec ce JSON exact:
+{{
+  "predicted_ca": [nombre estimé],
+  "predicted_orders": [nombre estimé],
+  "top_products": [{{"name": "nom", "predicted_qty": nombre, "confidence": 0.XX}}, ...],
+  "alerts": [{{"type": "high_demand|low_stock|seasonal", "product": "nom", "message": "description"}}, ...],
+  "trends": [{{"category": "catégorie", "trend": "up|down|stable", "percentage": nombre}}, ...],
+  "confidence_score": 0.XX,
+  "ai_insights": "Ton analyse détaillée en 2-3 phrases en français"
+}}"""
                 }
-            )
-            
-            if response.status_code == 200:
-                return {
-                    "status": "success",
-                    "message": "Génération des prédictions lancée. Actualisez dans quelques secondes."
-                }
-            else:
-                logger.error(f"n8n predictions webhook error: {response.status_code}")
-                return {
-                    "status": "error",
-                    "message": "Erreur lors du déclenchement. Réessayez."
-                }
+            ],
+            temperature=0.7,
+            max_tokens=1000
+        )
+        
+        # Parse GPT response
+        gpt_response = response.choices[0].message.content.strip()
+        
+        # Clean response (remove markdown if present)
+        if gpt_response.startswith("```"):
+            gpt_response = gpt_response.split("```")[1]
+            if gpt_response.startswith("json"):
+                gpt_response = gpt_response[4:]
+        gpt_response = gpt_response.strip()
+        
+        try:
+            prediction_data = json.loads(gpt_response)
+        except json.JSONDecodeError as e:
+            logger.error(f"GPT response parse error: {e}, response: {gpt_response}")
+            # Fallback prediction
+            prediction_data = {
+                "predicted_ca": total_ca / len(orders) * 7,
+                "predicted_orders": len(orders) // 4,
+                "top_products": [{"name": p[0], "predicted_qty": p[1]["qty"] // 4, "confidence": 0.7} for p in top_products[:3]],
+                "alerts": [],
+                "trends": [{"category": "Général", "trend": "stable", "percentage": 0}],
+                "confidence_score": 0.6,
+                "ai_insights": "Prédiction basée sur la moyenne historique. Plus de données amélioreront la précision."
+            }
+        
+        # Save prediction to database
+        prediction_id = f"pred_{uuid.uuid4().hex[:12]}"
+        now = datetime.now(timezone.utc)
+        next_week = now + timedelta(days=7)
+        
+        prediction_doc = {
+            "prediction_id": prediction_id,
+            "supplier_id": user["user_id"],
+            "period": "week",
+            "start_date": now.strftime("%Y-%m-%d"),
+            "end_date": next_week.strftime("%Y-%m-%d"),
+            "predicted_ca": float(prediction_data.get("predicted_ca", 0)),
+            "predicted_orders": int(prediction_data.get("predicted_orders", 0)),
+            "top_products": prediction_data.get("top_products", []),
+            "alerts": prediction_data.get("alerts", []),
+            "trends": prediction_data.get("trends", []),
+            "confidence_score": float(prediction_data.get("confidence_score", 0.7)),
+            "ai_insights": prediction_data.get("ai_insights", ""),
+            "created_at": now.isoformat()
+        }
+        
+        await db.predictions.insert_one(prediction_doc)
+        prediction_doc.pop("_id", None)
+        
+        logger.info(f"AI Prediction generated for {user['user_id']}: {prediction_id}")
+        
+        return {
+            "status": "success",
+            "message": "Prédictions générées avec succès!",
+            "prediction": prediction_doc
+        }
+        
+    except HTTPException:
+        raise
     except Exception as e:
-        logger.error(f"Error triggering predictions: {e}")
-        raise HTTPException(status_code=500, detail="Erreur de connexion au service de prédictions")
+        logger.error(f"Error generating AI predictions: {e}")
+        raise HTTPException(status_code=500, detail=f"Erreur lors de la génération: {str(e)}")
 
 # ===================== HEALTH CHECK =====================
 
