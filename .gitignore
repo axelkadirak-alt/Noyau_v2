@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.local
+
+# Node
+node_modules/
+.next/
+out/
+
+# OS
+.DS_Store
+
+# Docker volumes (locaux)
+infra/.data/
+
+# Données utilisateurs (jamais en repo public)
+data/uploads/
+data/outputs/
+data/category_cache.json
+
+# IDE
+.vscode/
+.idea/

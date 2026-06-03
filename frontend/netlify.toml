@@ -1,0 +1,12 @@
+# Déploiement Netlify du frontend Next.js 16.
+# Le runtime officiel @netlify/plugin-nextjs gère App Router + route handlers
+# (les /api mockées) en fonctions serverless — pas besoin d'export statique.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# NEXT_PUBLIC_API_URL (URL du backend Railway) est défini comme variable
+# d'environnement dans l'UI Netlify / via `netlify env:set`, pas en dur ici.

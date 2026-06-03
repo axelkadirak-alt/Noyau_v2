@@ -1,0 +1,9 @@
+sold_at,product_sku,customer_name,quantity,unit_price_eur
+2026-05-20T09:30:00,SKU-0001,Restaurant Le Tagine,12,18.50
+2026-05-20T10:15:00,SKU-0002,Kebab du Stade,30,22.00
+2026-05-20T11:00:00,SKU-0017,Épicerie Atlas,48,9.50
+2026-05-21T08:45:00,SKU-0011,Restaurant Le Tagine,15,42.00
+2026-05-21T09:10:00,SKU-0013,Kebab du Stade,25,35.00
+2026-05-21T14:20:00,SKU-0008,Traiteur Oriental,40,3.20
+2026-05-22T09:00:00,SKU-0001,Hôtel Mercure Bobigny,8,18.50
+2026-05-22T16:30:00,SKU-0017,Épicerie Atlas,72,9.50

@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background: #0B0D12;
+  color: #E7EAF0;
+}
+
+@layer components {
+  .card {
+    @apply bg-panel border border-border rounded-xl p-5;
+  }
+  .badge {
+    @apply text-xs px-2 py-0.5 rounded-md border;
+  }
+  .badge-ok       { @apply text-primary border-primary/30 bg-primary/10; }
+  .badge-low      { @apply text-warn    border-warn/30    bg-warn/10; }
+  .badge-stockout { @apply text-danger  border-danger/40  bg-danger/15; }
+  .badge-over     { @apply text-muted   border-muted/30   bg-muted/5; }
+  .badge-exp      { @apply text-warn    border-warn/30    bg-warn/15; }
+}

@@ -1,0 +1,3242 @@
+{
+  "source_filename": "ventes_synthetic.xlsx",
+  "rows_ingested": 23876,
+  "period_covered": [
+    "2024-01-01",
+    "2026-06-03"
+  ],
+  "categories": [
+    {
+      "category": "Épicerie sèche",
+      "total_qty": 138694.0,
+      "total_revenue_eur": 1286602.2,
+      "distinct_skus": 6,
+      "dlc_class": "long",
+      "avg_daily_qty_last_30d": 168.96666666666667,
+      "yoy_growth_pct": 2.730346929403415
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "total_qty": 81114.0,
+      "total_revenue_eur": 878185.46,
+      "distinct_skus": 4,
+      "dlc_class": "short",
+      "avg_daily_qty_last_30d": 94.46666666666667,
+      "yoy_growth_pct": 5.30063871962411
+    },
+    {
+      "category": "Boissons sans alcool",
+      "total_qty": 100145.0,
+      "total_revenue_eur": 642796.0399999999,
+      "distinct_skus": 3,
+      "dlc_class": "long",
+      "avg_daily_qty_last_30d": 115.66666666666667,
+      "yoy_growth_pct": 11.949399935128122
+    },
+    {
+      "category": "Boissons chaudes",
+      "total_qty": 74602.0,
+      "total_revenue_eur": 572837.8,
+      "distinct_skus": 2,
+      "dlc_class": "long",
+      "avg_daily_qty_last_30d": 74.23333333333333,
+      "yoy_growth_pct": 4.791037075256136
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "total_qty": 21010.0,
+      "total_revenue_eur": 572570.6000000001,
+      "distinct_skus": 2,
+      "dlc_class": "short",
+      "avg_daily_qty_last_30d": 24.333333333333332,
+      "yoy_growth_pct": 12.438118811881187
+    },
+    {
+      "category": "Viande fraîche",
+      "total_qty": 19506.0,
+      "total_revenue_eur": 490060.51,
+      "distinct_skus": 2,
+      "dlc_class": "short",
+      "avg_daily_qty_last_30d": 24.866666666666667,
+      "yoy_growth_pct": 11.051805337519623
+    },
+    {
+      "category": "Poissonnerie",
+      "total_qty": 11458.0,
+      "total_revenue_eur": 355228.85,
+      "distinct_skus": 2,
+      "dlc_class": "short",
+      "avg_daily_qty_last_30d": 14.333333333333334,
+      "yoy_growth_pct": 4.646464646464646
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "total_qty": 17811.0,
+      "total_revenue_eur": 269024.04000000004,
+      "distinct_skus": 1,
+      "dlc_class": "short",
+      "avg_daily_qty_last_30d": 20.6,
+      "yoy_growth_pct": 9.375
+    },
+    {
+      "category": "Fromage rapé",
+      "total_qty": 20046.0,
+      "total_revenue_eur": 262257.37,
+      "distinct_skus": 1,
+      "dlc_class": "medium",
+      "avg_daily_qty_last_30d": 26.133333333333333,
+      "yoy_growth_pct": 6.479038405159778
+    },
+    {
+      "category": "Œufs",
+      "total_qty": 17490.0,
+      "total_revenue_eur": 254822.07,
+      "distinct_skus": 1,
+      "dlc_class": "medium",
+      "avg_daily_qty_last_30d": 20.0,
+      "yoy_growth_pct": 7.837398373983739
+    },
+    {
+      "category": "Conserves",
+      "total_qty": 26560.0,
+      "total_revenue_eur": 216742.55,
+      "distinct_skus": 2,
+      "dlc_class": "long",
+      "avg_daily_qty_last_30d": 35.166666666666664,
+      "yoy_growth_pct": 8.904562486224378
+    },
+    {
+      "category": "Fromage à la coupe",
+      "total_qty": 11671.0,
+      "total_revenue_eur": 140994.53999999998,
+      "distinct_skus": 1,
+      "dlc_class": "medium",
+      "avg_daily_qty_last_30d": 15.4,
+      "yoy_growth_pct": 7.3869346733668335
+    },
+    {
+      "category": "Crémerie",
+      "total_qty": 8307.0,
+      "total_revenue_eur": 97545.75,
+      "distinct_skus": 1,
+      "dlc_class": "medium",
+      "avg_daily_qty_last_30d": 9.7,
+      "yoy_growth_pct": 5.778382053025153
+    },
+    {
+      "category": "Hygiène entretien",
+      "total_qty": 4906.0,
+      "total_revenue_eur": 90390.58,
+      "distinct_skus": 2,
+      "dlc_class": "long",
+      "avg_daily_qty_last_30d": 6.233333333333333,
+      "yoy_growth_pct": 6.432038834951456
+    }
+  ],
+  "top_products": [
+    {
+      "sku": "BO-005",
+      "name": "Café arabica 1kg x6",
+      "category": "Boissons chaudes",
+      "total_qty": 43562.0,
+      "avg_daily_qty_last_90d": 46.62222222222222,
+      "avg_daily_qty_last_30d": 40.7,
+      "velocity_trend_pct": -12.702573879885595,
+      "seasonality_score": 0.16380351536962873,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "BO-002",
+      "name": "Eau minérale 1.5L x6",
+      "category": "Boissons sans alcool",
+      "total_qty": 41723.0,
+      "avg_daily_qty_last_90d": 48.51111111111111,
+      "avg_daily_qty_last_30d": 49.5,
+      "velocity_trend_pct": 2.0384791571232213,
+      "seasonality_score": 0.1821773017804424,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "BO-003",
+      "name": "Jus orange 1L x6",
+      "category": "Boissons sans alcool",
+      "total_qty": 34162.0,
+      "avg_daily_qty_last_90d": 36.46666666666667,
+      "avg_daily_qty_last_30d": 35.3,
+      "velocity_trend_pct": -3.199268738574053,
+      "seasonality_score": 0.17980177742611697,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "BO-004",
+      "name": "Thé menthe 100g x12",
+      "category": "Boissons chaudes",
+      "total_qty": 31040.0,
+      "avg_daily_qty_last_90d": 33.75555555555555,
+      "avg_daily_qty_last_30d": 33.53333333333333,
+      "velocity_trend_pct": -0.6583278472679371,
+      "seasonality_score": 0.16442675743900909,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-005",
+      "name": "Pois chiches secs 5kg",
+      "category": "Épicerie sèche",
+      "total_qty": 26215.0,
+      "avg_daily_qty_last_90d": 31.91111111111111,
+      "avg_daily_qty_last_30d": 34.13333333333333,
+      "velocity_trend_pct": 6.9637883008356525,
+      "seasonality_score": 0.14286902401081744,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-004",
+      "name": "Semoule moyenne 5kg",
+      "category": "Épicerie sèche",
+      "total_qty": 25683.0,
+      "avg_daily_qty_last_90d": 30.38888888888889,
+      "avg_daily_qty_last_30d": 31.733333333333334,
+      "velocity_trend_pct": 4.424131627056674,
+      "seasonality_score": 0.14473038997393947,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-001",
+      "name": "Huile olive 5L",
+      "category": "Épicerie sèche",
+      "total_qty": 25134.0,
+      "avg_daily_qty_last_90d": 30.744444444444444,
+      "avg_daily_qty_last_30d": 30.0,
+      "velocity_trend_pct": -2.4213950126490755,
+      "seasonality_score": 0.14061147463179463,
+      "last_sold": "2026-06-02"
+    },
+    {
+      "sku": "VF-004",
+      "name": "Persil frais botte x20",
+      "category": "Fruits & légumes frais",
+      "total_qty": 24486.0,
+      "avg_daily_qty_last_90d": 29.81111111111111,
+      "avg_daily_qty_last_30d": 31.833333333333332,
+      "velocity_trend_pct": 6.783451360417443,
+      "seasonality_score": 0.13835550776581565,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "BO-001",
+      "name": "Coca-Cola 33cl x24",
+      "category": "Boissons sans alcool",
+      "total_qty": 24260.0,
+      "avg_daily_qty_last_90d": 28.144444444444446,
+      "avg_daily_qty_last_30d": 30.866666666666667,
+      "velocity_trend_pct": 9.672325305961307,
+      "seasonality_score": 0.18046128349359125,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-006",
+      "name": "Lentilles vertes 5kg",
+      "category": "Épicerie sèche",
+      "total_qty": 23410.0,
+      "avg_daily_qty_last_90d": 26.544444444444444,
+      "avg_daily_qty_last_30d": 26.366666666666667,
+      "velocity_trend_pct": -0.6697362913352845,
+      "seasonality_score": 0.14148407694086904,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VF-003",
+      "name": "Salade batavia carton x12",
+      "category": "Fruits & légumes frais",
+      "total_qty": 22406.0,
+      "avg_daily_qty_last_90d": 24.933333333333334,
+      "avg_daily_qty_last_30d": 21.7,
+      "velocity_trend_pct": -12.967914438502678,
+      "seasonality_score": 0.13908340089401972,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-002",
+      "name": "Riz basmati 5kg",
+      "category": "Épicerie sèche",
+      "total_qty": 20580.0,
+      "avg_daily_qty_last_90d": 23.822222222222223,
+      "avg_daily_qty_last_30d": 25.933333333333334,
+      "velocity_trend_pct": 8.861940298507461,
+      "seasonality_score": 0.14321677721239254,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VF-001",
+      "name": "Tomates grappe 5kg",
+      "category": "Fruits & légumes frais",
+      "total_qty": 20473.0,
+      "avg_daily_qty_last_90d": 23.966666666666665,
+      "avg_daily_qty_last_30d": 22.7,
+      "velocity_trend_pct": -5.2851182197496485,
+      "seasonality_score": 0.14198589010381857,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "PR-003",
+      "name": "Emmental râpé 1kg x6",
+      "category": "Fromage rapé",
+      "total_qty": 20046.0,
+      "avg_daily_qty_last_90d": 24.966666666666665,
+      "avg_daily_qty_last_30d": 26.133333333333333,
+      "velocity_trend_pct": 4.672897196261688,
+      "seasonality_score": 0.13907713267338623,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "PR-001",
+      "name": "Yaourt nature 1kg x6",
+      "category": "Yaourts et desserts frais",
+      "total_qty": 17811.0,
+      "avg_daily_qty_last_90d": 20.644444444444446,
+      "avg_daily_qty_last_30d": 20.6,
+      "velocity_trend_pct": -0.21528525296017148,
+      "seasonality_score": 0.1403830740212234,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-003",
+      "name": "Pâtes penne 5kg",
+      "category": "Épicerie sèche",
+      "total_qty": 17672.0,
+      "avg_daily_qty_last_90d": 20.41111111111111,
+      "avg_daily_qty_last_30d": 20.8,
+      "velocity_trend_pct": 1.9052803483941227,
+      "seasonality_score": 0.14433540232475042,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "PR-005",
+      "name": "Œufs cal. M 30",
+      "category": "Œufs",
+      "total_qty": 17490.0,
+      "avg_daily_qty_last_90d": 22.533333333333335,
+      "avg_daily_qty_last_30d": 20.0,
+      "velocity_trend_pct": -11.242603550295865,
+      "seasonality_score": 0.14516232819515687,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-007",
+      "name": "Concentré tomate 4/4 x6",
+      "category": "Conserves",
+      "total_qty": 14744.0,
+      "avg_daily_qty_last_90d": 18.766666666666666,
+      "avg_daily_qty_last_30d": 20.5,
+      "velocity_trend_pct": 9.23623445825933,
+      "seasonality_score": 0.1420422722197551,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VI-004",
+      "name": "Cordon bleu 5kg",
+      "category": "Charcuterie traiteur",
+      "total_qty": 14100.0,
+      "avg_daily_qty_last_90d": 16.788888888888888,
+      "avg_daily_qty_last_30d": 16.7,
+      "velocity_trend_pct": -0.5294506949040353,
+      "seasonality_score": 0.16050427701313424,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VF-002",
+      "name": "Courgettes vrac 10kg",
+      "category": "Fruits & légumes frais",
+      "total_qty": 13749.0,
+      "avg_daily_qty_last_90d": 15.6,
+      "avg_daily_qty_last_30d": 18.233333333333334,
+      "velocity_trend_pct": 16.88034188034189,
+      "seasonality_score": 0.1447035157813784,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "EP-008",
+      "name": "Tomates pelées 4/4 x6",
+      "category": "Conserves",
+      "total_qty": 11816.0,
+      "avg_daily_qty_last_90d": 14.855555555555556,
+      "avg_daily_qty_last_30d": 14.666666666666666,
+      "velocity_trend_pct": -1.2715033657442107,
+      "seasonality_score": 0.14504109807345078,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "PR-002",
+      "name": "Feta 1kg x4",
+      "category": "Fromage à la coupe",
+      "total_qty": 11671.0,
+      "avg_daily_qty_last_90d": 14.322222222222223,
+      "avg_daily_qty_last_30d": 15.4,
+      "velocity_trend_pct": 7.525213343677267,
+      "seasonality_score": 0.14735615805221486,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VI-001",
+      "name": "Viande hachée 15% 5kg",
+      "category": "Viande fraîche",
+      "total_qty": 10759.0,
+      "avg_daily_qty_last_90d": 13.1,
+      "avg_daily_qty_last_30d": 14.066666666666666,
+      "velocity_trend_pct": 7.3791348600508915,
+      "seasonality_score": 0.13949663303662144,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "VI-002",
+      "name": "Poulet entier 1.5kg x6",
+      "category": "Viande fraîche",
+      "total_qty": 8747.0,
+      "avg_daily_qty_last_90d": 10.522222222222222,
+      "avg_daily_qty_last_30d": 10.8,
+      "velocity_trend_pct": 2.639915522703281,
+      "seasonality_score": 0.1393057735277336,
+      "last_sold": "2026-06-03"
+    },
+    {
+      "sku": "PR-004",
+      "name": "Lait demi-écrémé 1L x12",
+      "category": "Crémerie",
+      "total_qty": 8307.0,
+      "avg_daily_qty_last_90d": 9.944444444444445,
+      "avg_daily_qty_last_30d": 9.7,
+      "velocity_trend_pct": -2.4581005586592273,
+      "seasonality_score": 0.14367280065787869,
+      "last_sold": "2026-06-03"
+    }
+  ],
+  "flop_products": [],
+  "heatmap_monthly": [
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-01",
+      "qty": 2999.0,
+      "revenue_eur": 22984.86
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-02",
+      "qty": 2367.0,
+      "revenue_eur": 18155.71
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-03",
+      "qty": 2330.0,
+      "revenue_eur": 17969.89
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-04",
+      "qty": 2033.0,
+      "revenue_eur": 15596.35
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-05",
+      "qty": 2347.0,
+      "revenue_eur": 18196.71
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-06",
+      "qty": 2030.0,
+      "revenue_eur": 15643.14
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-07",
+      "qty": 2034.0,
+      "revenue_eur": 15607.96
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-08",
+      "qty": 2356.0,
+      "revenue_eur": 18073.07
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-09",
+      "qty": 1935.0,
+      "revenue_eur": 15053.31
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-10",
+      "qty": 2194.0,
+      "revenue_eur": 16781.28
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-11",
+      "qty": 3124.0,
+      "revenue_eur": 23874.26
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2024-12",
+      "qty": 3227.0,
+      "revenue_eur": 24666.59
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-01",
+      "qty": 3172.0,
+      "revenue_eur": 24249.73
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-02",
+      "qty": 2911.0,
+      "revenue_eur": 22295.73
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-03",
+      "qty": 2301.0,
+      "revenue_eur": 17672.23
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-04",
+      "qty": 2286.0,
+      "revenue_eur": 17652.64
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-05",
+      "qty": 2701.0,
+      "revenue_eur": 20766.12
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-06",
+      "qty": 2172.0,
+      "revenue_eur": 16652.98
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-07",
+      "qty": 2406.0,
+      "revenue_eur": 18416.91
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-08",
+      "qty": 2383.0,
+      "revenue_eur": 18413.63
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-09",
+      "qty": 2217.0,
+      "revenue_eur": 16953.78
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-10",
+      "qty": 2629.0,
+      "revenue_eur": 19973.29
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-11",
+      "qty": 3109.0,
+      "revenue_eur": 23823.78
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2025-12",
+      "qty": 3122.0,
+      "revenue_eur": 23971.1
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-01",
+      "qty": 3419.0,
+      "revenue_eur": 26399.01
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-02",
+      "qty": 3211.0,
+      "revenue_eur": 24677.51
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-03",
+      "qty": 2731.0,
+      "revenue_eur": 20835.71
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-04",
+      "qty": 2399.0,
+      "revenue_eur": 18472.94
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-05",
+      "qty": 2279.0,
+      "revenue_eur": 17611.1
+    },
+    {
+      "category": "Boissons chaudes",
+      "period": "2026-06",
+      "qty": 178.0,
+      "revenue_eur": 1396.48
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-01",
+      "qty": 2907.0,
+      "revenue_eur": 18574.55
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-02",
+      "qty": 2728.0,
+      "revenue_eur": 17502.91
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-03",
+      "qty": 3313.0,
+      "revenue_eur": 21195.08
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-04",
+      "qty": 2788.0,
+      "revenue_eur": 17743.05
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-05",
+      "qty": 3111.0,
+      "revenue_eur": 20035.15
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-06",
+      "qty": 4574.0,
+      "revenue_eur": 29473.0
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-07",
+      "qty": 4495.0,
+      "revenue_eur": 28716.48
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-08",
+      "qty": 4708.0,
+      "revenue_eur": 30276.45
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-09",
+      "qty": 2623.0,
+      "revenue_eur": 16872.49
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-10",
+      "qty": 2939.0,
+      "revenue_eur": 18852.27
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-11",
+      "qty": 3041.0,
+      "revenue_eur": 19617.9
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2024-12",
+      "qty": 3000.0,
+      "revenue_eur": 19244.8
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-01",
+      "qty": 3063.0,
+      "revenue_eur": 19608.1
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-02",
+      "qty": 2767.0,
+      "revenue_eur": 17801.48
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-03",
+      "qty": 2896.0,
+      "revenue_eur": 18537.87
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-04",
+      "qty": 2965.0,
+      "revenue_eur": 19000.53
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-05",
+      "qty": 3320.0,
+      "revenue_eur": 21299.53
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-06",
+      "qty": 4617.0,
+      "revenue_eur": 29483.29
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-07",
+      "qty": 5209.0,
+      "revenue_eur": 33605.54
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-08",
+      "qty": 4979.0,
+      "revenue_eur": 32146.739999999998
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-09",
+      "qty": 3119.0,
+      "revenue_eur": 20002.170000000002
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-10",
+      "qty": 3152.0,
+      "revenue_eur": 20336.45
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-11",
+      "qty": 3236.0,
+      "revenue_eur": 20785.75
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2025-12",
+      "qty": 3338.0,
+      "revenue_eur": 21322.13
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-01",
+      "qty": 3568.0,
+      "revenue_eur": 22855.61
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-02",
+      "qty": 3088.0,
+      "revenue_eur": 19841.53
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-03",
+      "qty": 3373.0,
+      "revenue_eur": 21618.86
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-04",
+      "qty": 3384.0,
+      "revenue_eur": 21745.43
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-05",
+      "qty": 3338.0,
+      "revenue_eur": 21494.9
+    },
+    {
+      "category": "Boissons sans alcool",
+      "period": "2026-06",
+      "qty": 506.0,
+      "revenue_eur": 3206.0
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-01",
+      "qty": 562.0,
+      "revenue_eur": 15182.7
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-02",
+      "qty": 619.0,
+      "revenue_eur": 17038.67
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-03",
+      "qty": 698.0,
+      "revenue_eur": 18989.41
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-04",
+      "qty": 623.0,
+      "revenue_eur": 16995.44
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-05",
+      "qty": 636.0,
+      "revenue_eur": 17535.420000000002
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-06",
+      "qty": 867.0,
+      "revenue_eur": 23544.8
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-07",
+      "qty": 934.0,
+      "revenue_eur": 25394.09
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-08",
+      "qty": 888.0,
+      "revenue_eur": 24146.079999999998
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-09",
+      "qty": 583.0,
+      "revenue_eur": 15952.99
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-10",
+      "qty": 658.0,
+      "revenue_eur": 17808.7
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-11",
+      "qty": 655.0,
+      "revenue_eur": 17827.67
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2024-12",
+      "qty": 755.0,
+      "revenue_eur": 20525.32
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-01",
+      "qty": 670.0,
+      "revenue_eur": 18192.3
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-02",
+      "qty": 591.0,
+      "revenue_eur": 16316.95
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-03",
+      "qty": 612.0,
+      "revenue_eur": 16775.73
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-04",
+      "qty": 620.0,
+      "revenue_eur": 16944.07
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-05",
+      "qty": 655.0,
+      "revenue_eur": 17756.22
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-06",
+      "qty": 935.0,
+      "revenue_eur": 25611.62
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-07",
+      "qty": 912.0,
+      "revenue_eur": 24865.63
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-08",
+      "qty": 1006.0,
+      "revenue_eur": 27748.43
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-09",
+      "qty": 704.0,
+      "revenue_eur": 18974.489999999998
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-10",
+      "qty": 713.0,
+      "revenue_eur": 19346.49
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-11",
+      "qty": 637.0,
+      "revenue_eur": 17206.31
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2025-12",
+      "qty": 843.0,
+      "revenue_eur": 22771.22
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-01",
+      "qty": 737.0,
+      "revenue_eur": 20065.46
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-02",
+      "qty": 614.0,
+      "revenue_eur": 16623.78
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-03",
+      "qty": 706.0,
+      "revenue_eur": 19135.2
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-04",
+      "qty": 768.0,
+      "revenue_eur": 21141.09
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-05",
+      "qty": 727.0,
+      "revenue_eur": 19958.19
+    },
+    {
+      "category": "Charcuterie traiteur",
+      "period": "2026-06",
+      "qty": 82.0,
+      "revenue_eur": 2196.13
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-01",
+      "qty": 841.0,
+      "revenue_eur": 6866.4
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-02",
+      "qty": 860.0,
+      "revenue_eur": 7000.53
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-03",
+      "qty": 795.0,
+      "revenue_eur": 6439.38
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-04",
+      "qty": 903.0,
+      "revenue_eur": 7403.58
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-05",
+      "qty": 835.0,
+      "revenue_eur": 6855.23
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-06",
+      "qty": 948.0,
+      "revenue_eur": 7756.18
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-07",
+      "qty": 1069.0,
+      "revenue_eur": 8715.93
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-08",
+      "qty": 873.0,
+      "revenue_eur": 7140.09
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-09",
+      "qty": 749.0,
+      "revenue_eur": 6111.93
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-10",
+      "qty": 867.0,
+      "revenue_eur": 7079.0
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-11",
+      "qty": 808.0,
+      "revenue_eur": 6508.35
+    },
+    {
+      "category": "Conserves",
+      "period": "2024-12",
+      "qty": 878.0,
+      "revenue_eur": 7200.14
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-01",
+      "qty": 922.0,
+      "revenue_eur": 7546.15
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-02",
+      "qty": 813.0,
+      "revenue_eur": 6635.1900000000005
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-03",
+      "qty": 887.0,
+      "revenue_eur": 7258.76
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-04",
+      "qty": 905.0,
+      "revenue_eur": 7333.18
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-05",
+      "qty": 901.0,
+      "revenue_eur": 7373.400000000001
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-06",
+      "qty": 1014.0,
+      "revenue_eur": 8212.28
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-07",
+      "qty": 1024.0,
+      "revenue_eur": 8369.59
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-08",
+      "qty": 969.0,
+      "revenue_eur": 7917.23
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-09",
+      "qty": 868.0,
+      "revenue_eur": 7122.94
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-10",
+      "qty": 957.0,
+      "revenue_eur": 7792.46
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-11",
+      "qty": 930.0,
+      "revenue_eur": 7542.25
+    },
+    {
+      "category": "Conserves",
+      "period": "2025-12",
+      "qty": 1003.0,
+      "revenue_eur": 8157.39
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-01",
+      "qty": 958.0,
+      "revenue_eur": 7862.04
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-02",
+      "qty": 833.0,
+      "revenue_eur": 6782.74
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-03",
+      "qty": 1016.0,
+      "revenue_eur": 8352.69
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-04",
+      "qty": 987.0,
+      "revenue_eur": 8034.1
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-05",
+      "qty": 1030.0,
+      "revenue_eur": 8408.0
+    },
+    {
+      "category": "Conserves",
+      "period": "2026-06",
+      "qty": 117.0,
+      "revenue_eur": 965.42
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-01",
+      "qty": 289.0,
+      "revenue_eur": 3378.36
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-02",
+      "qty": 321.0,
+      "revenue_eur": 3747.81
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-03",
+      "qty": 229.0,
+      "revenue_eur": 2682.46
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-04",
+      "qty": 282.0,
+      "revenue_eur": 3306.78
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-05",
+      "qty": 258.0,
+      "revenue_eur": 3043.59
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-06",
+      "qty": 234.0,
+      "revenue_eur": 2754.57
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-07",
+      "qty": 278.0,
+      "revenue_eur": 3244.82
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-08",
+      "qty": 313.0,
+      "revenue_eur": 3682.84
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-09",
+      "qty": 240.0,
+      "revenue_eur": 2806.59
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-10",
+      "qty": 283.0,
+      "revenue_eur": 3291.27
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-11",
+      "qty": 310.0,
+      "revenue_eur": 3647.05
+    },
+    {
+      "category": "Crémerie",
+      "period": "2024-12",
+      "qty": 302.0,
+      "revenue_eur": 3510.5099999999998
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-01",
+      "qty": 311.0,
+      "revenue_eur": 3658.55
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-02",
+      "qty": 298.0,
+      "revenue_eur": 3506.24
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-03",
+      "qty": 295.0,
+      "revenue_eur": 3471.78
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-04",
+      "qty": 262.0,
+      "revenue_eur": 3101.2
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-05",
+      "qty": 281.0,
+      "revenue_eur": 3344.7400000000002
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-06",
+      "qty": 258.0,
+      "revenue_eur": 3033.4
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-07",
+      "qty": 309.0,
+      "revenue_eur": 3625.98
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-08",
+      "qty": 285.0,
+      "revenue_eur": 3353.92
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-09",
+      "qty": 226.0,
+      "revenue_eur": 2660.04
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-10",
+      "qty": 267.0,
+      "revenue_eur": 3144.85
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-11",
+      "qty": 308.0,
+      "revenue_eur": 3637.67
+    },
+    {
+      "category": "Crémerie",
+      "period": "2025-12",
+      "qty": 312.0,
+      "revenue_eur": 3670.59
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-01",
+      "qty": 334.0,
+      "revenue_eur": 3889.9700000000003
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-02",
+      "qty": 300.0,
+      "revenue_eur": 3544.85
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-03",
+      "qty": 300.0,
+      "revenue_eur": 3521.85
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-04",
+      "qty": 292.0,
+      "revenue_eur": 3425.8799999999997
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-05",
+      "qty": 298.0,
+      "revenue_eur": 3484.55
+    },
+    {
+      "category": "Crémerie",
+      "period": "2026-06",
+      "qty": 32.0,
+      "revenue_eur": 373.04
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-01",
+      "qty": 602.0,
+      "revenue_eur": 7858.9
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-02",
+      "qty": 545.0,
+      "revenue_eur": 7164.3
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-03",
+      "qty": 681.0,
+      "revenue_eur": 8898.37
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-04",
+      "qty": 597.0,
+      "revenue_eur": 7825.07
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-05",
+      "qty": 706.0,
+      "revenue_eur": 9192.49
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-06",
+      "qty": 806.0,
+      "revenue_eur": 10518.970000000001
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-07",
+      "qty": 763.0,
+      "revenue_eur": 9998.06
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-08",
+      "qty": 658.0,
+      "revenue_eur": 8701.6
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-09",
+      "qty": 565.0,
+      "revenue_eur": 7437.95
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-10",
+      "qty": 655.0,
+      "revenue_eur": 8591.16
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-11",
+      "qty": 622.0,
+      "revenue_eur": 8134.65
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2024-12",
+      "qty": 784.0,
+      "revenue_eur": 10234.14
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-01",
+      "qty": 702.0,
+      "revenue_eur": 9144.94
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-02",
+      "qty": 715.0,
+      "revenue_eur": 9442.47
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-03",
+      "qty": 661.0,
+      "revenue_eur": 8670.06
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-04",
+      "qty": 601.0,
+      "revenue_eur": 7889.89
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-05",
+      "qty": 657.0,
+      "revenue_eur": 8546.619999999999
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-06",
+      "qty": 761.0,
+      "revenue_eur": 9939.49
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-07",
+      "qty": 709.0,
+      "revenue_eur": 9254.32
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-08",
+      "qty": 704.0,
+      "revenue_eur": 9277.85
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-09",
+      "qty": 686.0,
+      "revenue_eur": 8928.34
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-10",
+      "qty": 756.0,
+      "revenue_eur": 9874.54
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-11",
+      "qty": 679.0,
+      "revenue_eur": 8916.89
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2025-12",
+      "qty": 799.0,
+      "revenue_eur": 10434.94
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-01",
+      "qty": 700.0,
+      "revenue_eur": 9132.1
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-02",
+      "qty": 607.0,
+      "revenue_eur": 7875.53
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-03",
+      "qty": 782.0,
+      "revenue_eur": 10286.35
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-04",
+      "qty": 670.0,
+      "revenue_eur": 8763.83
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-05",
+      "qty": 786.0,
+      "revenue_eur": 10202.87
+    },
+    {
+      "category": "Fromage rapé",
+      "period": "2026-06",
+      "qty": 87.0,
+      "revenue_eur": 1120.68
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-01",
+      "qty": 349.0,
+      "revenue_eur": 4196.27
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-02",
+      "qty": 380.0,
+      "revenue_eur": 4620.11
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-03",
+      "qty": 395.0,
+      "revenue_eur": 4792.89
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-04",
+      "qty": 338.0,
+      "revenue_eur": 4095.21
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-05",
+      "qty": 336.0,
+      "revenue_eur": 4025.04
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-06",
+      "qty": 410.0,
+      "revenue_eur": 4938.66
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-07",
+      "qty": 464.0,
+      "revenue_eur": 5585.13
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-08",
+      "qty": 367.0,
+      "revenue_eur": 4410.02
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-09",
+      "qty": 368.0,
+      "revenue_eur": 4453.47
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-10",
+      "qty": 350.0,
+      "revenue_eur": 4285.76
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-11",
+      "qty": 381.0,
+      "revenue_eur": 4637.79
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2024-12",
+      "qty": 474.0,
+      "revenue_eur": 5738.55
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-01",
+      "qty": 388.0,
+      "revenue_eur": 4669.43
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-02",
+      "qty": 342.0,
+      "revenue_eur": 4060.59
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-03",
+      "qty": 430.0,
+      "revenue_eur": 5186.62
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-04",
+      "qty": 390.0,
+      "revenue_eur": 4729.4800000000005
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-05",
+      "qty": 388.0,
+      "revenue_eur": 4699.24
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-06",
+      "qty": 425.0,
+      "revenue_eur": 5125.42
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-07",
+      "qty": 496.0,
+      "revenue_eur": 5995.4400000000005
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-08",
+      "qty": 406.0,
+      "revenue_eur": 4919.74
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-09",
+      "qty": 417.0,
+      "revenue_eur": 5069.9
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-10",
+      "qty": 400.0,
+      "revenue_eur": 4863.44
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-11",
+      "qty": 342.0,
+      "revenue_eur": 4125.56
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2025-12",
+      "qty": 498.0,
+      "revenue_eur": 5982.24
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-01",
+      "qty": 427.0,
+      "revenue_eur": 5144.91
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-02",
+      "qty": 384.0,
+      "revenue_eur": 4596.33
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-03",
+      "qty": 409.0,
+      "revenue_eur": 4929.08
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-04",
+      "qty": 401.0,
+      "revenue_eur": 4868.0
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-05",
+      "qty": 464.0,
+      "revenue_eur": 5610.8
+    },
+    {
+      "category": "Fromage à la coupe",
+      "period": "2026-06",
+      "qty": 52.0,
+      "revenue_eur": 639.4200000000001
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-01",
+      "qty": 2613.0,
+      "revenue_eur": 28246.43
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-02",
+      "qty": 2609.0,
+      "revenue_eur": 28210.38
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-03",
+      "qty": 2762.0,
+      "revenue_eur": 29924.18
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-04",
+      "qty": 2550.0,
+      "revenue_eur": 27528.739999999998
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-05",
+      "qty": 2801.0,
+      "revenue_eur": 30352.67
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-06",
+      "qty": 3181.0,
+      "revenue_eur": 34512.24
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-07",
+      "qty": 2945.0,
+      "revenue_eur": 32143.91
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-08",
+      "qty": 2698.0,
+      "revenue_eur": 29682.04
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-09",
+      "qty": 2503.0,
+      "revenue_eur": 27267.72
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-10",
+      "qty": 2536.0,
+      "revenue_eur": 27385.21
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-11",
+      "qty": 2540.0,
+      "revenue_eur": 27416.71
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2024-12",
+      "qty": 3041.0,
+      "revenue_eur": 32750.32
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-01",
+      "qty": 2781.0,
+      "revenue_eur": 30338.06
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-02",
+      "qty": 2595.0,
+      "revenue_eur": 28227.15
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-03",
+      "qty": 2718.0,
+      "revenue_eur": 29648.25
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-04",
+      "qty": 2570.0,
+      "revenue_eur": 27580.4
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-05",
+      "qty": 2713.0,
+      "revenue_eur": 29239.87
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-06",
+      "qty": 3104.0,
+      "revenue_eur": 33608.68
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-07",
+      "qty": 3125.0,
+      "revenue_eur": 33882.21
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-08",
+      "qty": 2738.0,
+      "revenue_eur": 29331.08
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-09",
+      "qty": 2690.0,
+      "revenue_eur": 29217.57
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-10",
+      "qty": 2814.0,
+      "revenue_eur": 30267.87
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-11",
+      "qty": 2950.0,
+      "revenue_eur": 32087.1
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2025-12",
+      "qty": 3194.0,
+      "revenue_eur": 34509.9
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-01",
+      "qty": 2910.0,
+      "revenue_eur": 31387.76
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-02",
+      "qty": 2571.0,
+      "revenue_eur": 27826.98
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-03",
+      "qty": 2948.0,
+      "revenue_eur": 32137.26
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-04",
+      "qty": 2764.0,
+      "revenue_eur": 29783.38
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-05",
+      "qty": 2824.0,
+      "revenue_eur": 30111.21
+    },
+    {
+      "category": "Fruits & légumes frais",
+      "period": "2026-06",
+      "qty": 326.0,
+      "revenue_eur": 3580.1800000000003
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-01",
+      "qty": 170.0,
+      "revenue_eur": 3164.05
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-02",
+      "qty": 153.0,
+      "revenue_eur": 2819.5099999999998
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-03",
+      "qty": 146.0,
+      "revenue_eur": 2683.04
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-04",
+      "qty": 159.0,
+      "revenue_eur": 2921.18
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-05",
+      "qty": 154.0,
+      "revenue_eur": 2837.49
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-06",
+      "qty": 168.0,
+      "revenue_eur": 3100.5
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-07",
+      "qty": 188.0,
+      "revenue_eur": 3468.66
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-08",
+      "qty": 162.0,
+      "revenue_eur": 2981.05
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-09",
+      "qty": 173.0,
+      "revenue_eur": 3181.37
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-10",
+      "qty": 159.0,
+      "revenue_eur": 2928.17
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-11",
+      "qty": 144.0,
+      "revenue_eur": 2604.84
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2024-12",
+      "qty": 202.0,
+      "revenue_eur": 3734.13
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-01",
+      "qty": 176.0,
+      "revenue_eur": 3256.16
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-02",
+      "qty": 156.0,
+      "revenue_eur": 2868.94
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-03",
+      "qty": 152.0,
+      "revenue_eur": 2811.9
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-04",
+      "qty": 166.0,
+      "revenue_eur": 3061.21
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-05",
+      "qty": 163.0,
+      "revenue_eur": 3006.88
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-06",
+      "qty": 178.0,
+      "revenue_eur": 3279.03
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-07",
+      "qty": 192.0,
+      "revenue_eur": 3541.44
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-08",
+      "qty": 175.0,
+      "revenue_eur": 3219.58
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-09",
+      "qty": 166.0,
+      "revenue_eur": 3043.74
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-10",
+      "qty": 173.0,
+      "revenue_eur": 3194.12
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-11",
+      "qty": 164.0,
+      "revenue_eur": 3015.59
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2025-12",
+      "qty": 190.0,
+      "revenue_eur": 3501.81
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-01",
+      "qty": 179.0,
+      "revenue_eur": 3287.55
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-02",
+      "qty": 138.0,
+      "revenue_eur": 2526.29
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-03",
+      "qty": 186.0,
+      "revenue_eur": 3436.11
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-04",
+      "qty": 174.0,
+      "revenue_eur": 3229.96
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-05",
+      "qty": 179.0,
+      "revenue_eur": 3296.67
+    },
+    {
+      "category": "Hygiène entretien",
+      "period": "2026-06",
+      "qty": 21.0,
+      "revenue_eur": 389.61
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-01",
+      "qty": 374.0,
+      "revenue_eur": 11456.01
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-02",
+      "qty": 321.0,
+      "revenue_eur": 9943.710000000001
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-03",
+      "qty": 354.0,
+      "revenue_eur": 10977.64
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-04",
+      "qty": 359.0,
+      "revenue_eur": 11053.43
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-05",
+      "qty": 317.0,
+      "revenue_eur": 9936.99
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-06",
+      "qty": 426.0,
+      "revenue_eur": 13180.64
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-07",
+      "qty": 397.0,
+      "revenue_eur": 12214.1
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-08",
+      "qty": 356.0,
+      "revenue_eur": 11116.289999999999
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-09",
+      "qty": 374.0,
+      "revenue_eur": 11577.15
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-10",
+      "qty": 384.0,
+      "revenue_eur": 11910.52
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-11",
+      "qty": 371.0,
+      "revenue_eur": 11589.85
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2024-12",
+      "qty": 423.0,
+      "revenue_eur": 13040.58
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-01",
+      "qty": 426.0,
+      "revenue_eur": 13194.53
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-02",
+      "qty": 367.0,
+      "revenue_eur": 11450.1
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-03",
+      "qty": 366.0,
+      "revenue_eur": 11326.98
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-04",
+      "qty": 385.0,
+      "revenue_eur": 11772.18
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-05",
+      "qty": 388.0,
+      "revenue_eur": 12031.32
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-06",
+      "qty": 439.0,
+      "revenue_eur": 13512.3
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-07",
+      "qty": 446.0,
+      "revenue_eur": 13910.2
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-08",
+      "qty": 433.0,
+      "revenue_eur": 13480.54
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-09",
+      "qty": 388.0,
+      "revenue_eur": 12020.08
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-10",
+      "qty": 393.0,
+      "revenue_eur": 12257.8
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-11",
+      "qty": 379.0,
+      "revenue_eur": 11748.18
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2025-12",
+      "qty": 520.0,
+      "revenue_eur": 16159.859999999999
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-01",
+      "qty": 410.0,
+      "revenue_eur": 12629.8
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-02",
+      "qty": 383.0,
+      "revenue_eur": 12102.67
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-03",
+      "qty": 403.0,
+      "revenue_eur": 12428.91
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-04",
+      "qty": 415.0,
+      "revenue_eur": 13017.43
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-05",
+      "qty": 404.0,
+      "revenue_eur": 12382.05
+    },
+    {
+      "category": "Poissonnerie",
+      "period": "2026-06",
+      "qty": 57.0,
+      "revenue_eur": 1807.01
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-01",
+      "qty": 636.0,
+      "revenue_eur": 15972.43
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-02",
+      "qty": 634.0,
+      "revenue_eur": 16009.82
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-03",
+      "qty": 602.0,
+      "revenue_eur": 15033.68
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-04",
+      "qty": 619.0,
+      "revenue_eur": 15581.54
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-05",
+      "qty": 621.0,
+      "revenue_eur": 15604.69
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-06",
+      "qty": 692.0,
+      "revenue_eur": 17437.55
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-07",
+      "qty": 717.0,
+      "revenue_eur": 18203.55
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-08",
+      "qty": 604.0,
+      "revenue_eur": 15197.72
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-09",
+      "qty": 699.0,
+      "revenue_eur": 17377.57
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-10",
+      "qty": 670.0,
+      "revenue_eur": 16865.96
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-11",
+      "qty": 585.0,
+      "revenue_eur": 14769.3
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2024-12",
+      "qty": 699.0,
+      "revenue_eur": 17360.33
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-01",
+      "qty": 667.0,
+      "revenue_eur": 16824.91
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-02",
+      "qty": 647.0,
+      "revenue_eur": 16343.23
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-03",
+      "qty": 595.0,
+      "revenue_eur": 14973.67
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-04",
+      "qty": 610.0,
+      "revenue_eur": 15283.79
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-05",
+      "qty": 607.0,
+      "revenue_eur": 15278.039999999999
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-06",
+      "qty": 781.0,
+      "revenue_eur": 19837.44
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-07",
+      "qty": 761.0,
+      "revenue_eur": 19230.6
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-08",
+      "qty": 725.0,
+      "revenue_eur": 18040.74
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-09",
+      "qty": 630.0,
+      "revenue_eur": 15759.69
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-10",
+      "qty": 676.0,
+      "revenue_eur": 17103.37
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-11",
+      "qty": 659.0,
+      "revenue_eur": 16493.88
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2025-12",
+      "qty": 833.0,
+      "revenue_eur": 20733.84
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-01",
+      "qty": 721.0,
+      "revenue_eur": 18175.64
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-02",
+      "qty": 603.0,
+      "revenue_eur": 15132.46
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-03",
+      "qty": 733.0,
+      "revenue_eur": 18439.82
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-04",
+      "qty": 684.0,
+      "revenue_eur": 17127.29
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-05",
+      "qty": 734.0,
+      "revenue_eur": 18314.88
+    },
+    {
+      "category": "Viande fraîche",
+      "period": "2026-06",
+      "qty": 62.0,
+      "revenue_eur": 1553.08
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-01",
+      "qty": 570.0,
+      "revenue_eur": 8609.24
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-02",
+      "qty": 636.0,
+      "revenue_eur": 9627.91
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-03",
+      "qty": 574.0,
+      "revenue_eur": 8712.1
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-04",
+      "qty": 580.0,
+      "revenue_eur": 8828.09
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-05",
+      "qty": 477.0,
+      "revenue_eur": 7225.58
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-06",
+      "qty": 642.0,
+      "revenue_eur": 9662.27
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-07",
+      "qty": 758.0,
+      "revenue_eur": 11557.68
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-08",
+      "qty": 539.0,
+      "revenue_eur": 8151.08
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-09",
+      "qty": 591.0,
+      "revenue_eur": 8935.94
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-10",
+      "qty": 548.0,
+      "revenue_eur": 8232.97
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-11",
+      "qty": 566.0,
+      "revenue_eur": 8525.54
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2024-12",
+      "qty": 718.0,
+      "revenue_eur": 10844.47
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-01",
+      "qty": 604.0,
+      "revenue_eur": 9121.22
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-02",
+      "qty": 577.0,
+      "revenue_eur": 8698.84
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-03",
+      "qty": 612.0,
+      "revenue_eur": 9175.63
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-04",
+      "qty": 517.0,
+      "revenue_eur": 7830.84
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-05",
+      "qty": 579.0,
+      "revenue_eur": 8814.9
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-06",
+      "qty": 730.0,
+      "revenue_eur": 10885.06
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-07",
+      "qty": 694.0,
+      "revenue_eur": 10564.42
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-08",
+      "qty": 563.0,
+      "revenue_eur": 8557.710000000001
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-09",
+      "qty": 630.0,
+      "revenue_eur": 9435.07
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-10",
+      "qty": 587.0,
+      "revenue_eur": 8919.23
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-11",
+      "qty": 653.0,
+      "revenue_eur": 9823.85
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2025-12",
+      "qty": 611.0,
+      "revenue_eur": 9242.85
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-01",
+      "qty": 641.0,
+      "revenue_eur": 9571.630000000001
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-02",
+      "qty": 662.0,
+      "revenue_eur": 10087.45
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-03",
+      "qty": 703.0,
+      "revenue_eur": 10566.09
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-04",
+      "qty": 542.0,
+      "revenue_eur": 8128.93
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-05",
+      "qty": 632.0,
+      "revenue_eur": 9554.67
+    },
+    {
+      "category": "Yaourts et desserts frais",
+      "period": "2026-06",
+      "qty": 75.0,
+      "revenue_eur": 1132.78
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-01",
+      "qty": 4430.0,
+      "revenue_eur": 41299.56
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-02",
+      "qty": 4393.0,
+      "revenue_eur": 40613.12
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-03",
+      "qty": 4558.0,
+      "revenue_eur": 42163.4
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-04",
+      "qty": 4460.0,
+      "revenue_eur": 41424.22
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-05",
+      "qty": 4384.0,
+      "revenue_eur": 40473.11
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-06",
+      "qty": 4904.0,
+      "revenue_eur": 45637.4
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-07",
+      "qty": 5178.0,
+      "revenue_eur": 48394.23
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-08",
+      "qty": 4411.0,
+      "revenue_eur": 40697.22
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-09",
+      "qty": 4382.0,
+      "revenue_eur": 40636.7
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-10",
+      "qty": 4575.0,
+      "revenue_eur": 42558.86
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-11",
+      "qty": 4512.0,
+      "revenue_eur": 42156.62
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2024-12",
+      "qty": 5166.0,
+      "revenue_eur": 47920.85
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-01",
+      "qty": 4730.0,
+      "revenue_eur": 43928.29
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-02",
+      "qty": 4234.0,
+      "revenue_eur": 39341.340000000004
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-03",
+      "qty": 4744.0,
+      "revenue_eur": 43795.83
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-04",
+      "qty": 4597.0,
+      "revenue_eur": 42599.9
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-05",
+      "qty": 5085.0,
+      "revenue_eur": 47302.24
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-06",
+      "qty": 5542.0,
+      "revenue_eur": 51303.42
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-07",
+      "qty": 5434.0,
+      "revenue_eur": 50195.54
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-08",
+      "qty": 4863.0,
+      "revenue_eur": 45107.14
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-09",
+      "qty": 5023.0,
+      "revenue_eur": 46511.62
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-10",
+      "qty": 4837.0,
+      "revenue_eur": 45188.71
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-11",
+      "qty": 4409.0,
+      "revenue_eur": 40637.58
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2025-12",
+      "qty": 5236.0,
+      "revenue_eur": 48667.71
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-01",
+      "qty": 4781.0,
+      "revenue_eur": 44435.32
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-02",
+      "qty": 4425.0,
+      "revenue_eur": 40749.02
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-03",
+      "qty": 4828.0,
+      "revenue_eur": 44818.63
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-04",
+      "qty": 4895.0,
+      "revenue_eur": 45187.35
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-05",
+      "qty": 5185.0,
+      "revenue_eur": 48373.94
+    },
+    {
+      "category": "Épicerie sèche",
+      "period": "2026-06",
+      "qty": 493.0,
+      "revenue_eur": 4483.33
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-01",
+      "qty": 672.0,
+      "revenue_eur": 9886.63
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-02",
+      "qty": 548.0,
+      "revenue_eur": 7916.14
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-03",
+      "qty": 587.0,
+      "revenue_eur": 8509.84
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-04",
+      "qty": 683.0,
+      "revenue_eur": 9999.49
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-05",
+      "qty": 636.0,
+      "revenue_eur": 9238.76
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-06",
+      "qty": 556.0,
+      "revenue_eur": 8048.36
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-07",
+      "qty": 471.0,
+      "revenue_eur": 6773.22
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-08",
+      "qty": 623.0,
+      "revenue_eur": 9053.61
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-09",
+      "qty": 544.0,
+      "revenue_eur": 7910.8099999999995
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-10",
+      "qty": 570.0,
+      "revenue_eur": 8362.09
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-11",
+      "qty": 550.0,
+      "revenue_eur": 8036.0
+    },
+    {
+      "category": "Œufs",
+      "period": "2024-12",
+      "qty": 543.0,
+      "revenue_eur": 7897.68
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-01",
+      "qty": 569.0,
+      "revenue_eur": 8310.48
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-02",
+      "qty": 542.0,
+      "revenue_eur": 7913.9
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-03",
+      "qty": 647.0,
+      "revenue_eur": 9375.63
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-04",
+      "qty": 616.0,
+      "revenue_eur": 8920.37
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-05",
+      "qty": 626.0,
+      "revenue_eur": 9140.47
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-06",
+      "qty": 545.0,
+      "revenue_eur": 7960.24
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-07",
+      "qty": 612.0,
+      "revenue_eur": 8823.88
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-08",
+      "qty": 612.0,
+      "revenue_eur": 8930.9
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-09",
+      "qty": 548.0,
+      "revenue_eur": 7884.4400000000005
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-10",
+      "qty": 670.0,
+      "revenue_eur": 9768.39
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-11",
+      "qty": 604.0,
+      "revenue_eur": 8780.77
+    },
+    {
+      "category": "Œufs",
+      "period": "2025-12",
+      "qty": 600.0,
+      "revenue_eur": 8840.119999999999
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-01",
+      "qty": 602.0,
+      "revenue_eur": 8822.11
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-02",
+      "qty": 618.0,
+      "revenue_eur": 9030.13
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-03",
+      "qty": 713.0,
+      "revenue_eur": 10514.86
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-04",
+      "qty": 710.0,
+      "revenue_eur": 10406.33
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-05",
+      "qty": 595.0,
+      "revenue_eur": 8647.42
+    },
+    {
+      "category": "Œufs",
+      "period": "2026-06",
+      "qty": 78.0,
+      "revenue_eur": 1119.0
+    }
+  ],
+  "seasonality": {
+    "by_dow": {
+      "0": 0.937,
+      "1": 0.928,
+      "2": 0.933,
+      "3": 0.938,
+      "4": 1.168,
+      "5": 1.173,
+      "6": 0.923
+    },
+    "by_month": {
+      "1": 0.996,
+      "2": 0.991,
+      "3": 0.955,
+      "4": 0.941,
+      "5": 0.973,
+      "6": 1.119,
+      "7": 1.117,
+      "8": 1.039,
+      "9": 0.912,
+      "10": 0.92,
+      "11": 0.983,
+      "12": 1.054
+    }
+  },
+  "reorder_actions_this_week": [
+    {
+      "week_start": "2026-06-01",
+      "category": "Fruits & légumes frais",
+      "sku": "VF-002",
+      "product_name": "Courgettes vrac 10kg",
+      "cadence": "weekly",
+      "suggested_qty": 140.4,
+      "confidence": 0.86,
+      "reason": "vélocité 30j = 18.2/j · tendance +17% vs 90j · DLC short",
+      "priority": 1
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Fruits & légumes frais",
+      "sku": "VF-004",
+      "product_name": "Persil frais botte x20",
+      "cadence": "weekly",
+      "suggested_qty": 245.1,
+      "confidence": 0.94,
+      "reason": "vélocité 30j = 31.8/j · tendance +7% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Fruits & légumes frais",
+      "sku": "VF-001",
+      "product_name": "Tomates grappe 5kg",
+      "cadence": "weekly",
+      "suggested_qty": 174.8,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 22.7/j · tendance -5% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Fruits & légumes frais",
+      "sku": "VF-003",
+      "product_name": "Salade batavia carton x12",
+      "cadence": "weekly",
+      "suggested_qty": 167.1,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 21.7/j · tendance -13% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Yaourts et desserts frais",
+      "sku": "PR-001",
+      "product_name": "Yaourt nature 1kg x6",
+      "cadence": "weekly",
+      "suggested_qty": 158.6,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 20.6/j · tendance -0% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Charcuterie traiteur",
+      "sku": "VI-004",
+      "product_name": "Cordon bleu 5kg",
+      "cadence": "weekly",
+      "suggested_qty": 128.6,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 16.7/j · tendance -1% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Viande fraîche",
+      "sku": "VI-001",
+      "product_name": "Viande hachée 15% 5kg",
+      "cadence": "weekly",
+      "suggested_qty": 108.3,
+      "confidence": 0.93,
+      "reason": "vélocité 30j = 14.1/j · tendance +7% vs 90j · DLC short",
+      "priority": 2
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Viande fraîche",
+      "sku": "VI-002",
+      "product_name": "Poulet entier 1.5kg x6",
+      "cadence": "weekly",
+      "suggested_qty": 83.2,
+      "confidence": 0.97,
+      "reason": "vélocité 30j = 10.8/j · tendance +3% vs 90j · DLC short",
+      "priority": 2
+    }
+  ],
+  "reorder_actions_next_two_weeks": [
+    {
+      "week_start": "2026-06-08",
+      "category": "Boissons sans alcool",
+      "sku": "BO-002",
+      "product_name": "Eau minérale 1.5L x6",
+      "cadence": "monthly",
+      "suggested_qty": 1633.5,
+      "confidence": 0.98,
+      "reason": "vélocité 30j = 49.5/j · tendance +2% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Boissons chaudes",
+      "sku": "BO-005",
+      "product_name": "Café arabica 1kg x6",
+      "cadence": "monthly",
+      "suggested_qty": 1343.1,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 40.7/j · tendance -13% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Boissons sans alcool",
+      "sku": "BO-003",
+      "product_name": "Jus orange 1L x6",
+      "cadence": "monthly",
+      "suggested_qty": 1164.9,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 35.3/j · tendance -3% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-005",
+      "product_name": "Pois chiches secs 5kg",
+      "cadence": "monthly",
+      "suggested_qty": 1126.4,
+      "confidence": 0.93,
+      "reason": "vélocité 30j = 34.1/j · tendance +7% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Boissons chaudes",
+      "sku": "BO-004",
+      "product_name": "Thé menthe 100g x12",
+      "cadence": "monthly",
+      "suggested_qty": 1106.6,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 33.5/j · tendance -1% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-004",
+      "product_name": "Semoule moyenne 5kg",
+      "cadence": "monthly",
+      "suggested_qty": 1047.2,
+      "confidence": 0.96,
+      "reason": "vélocité 30j = 31.7/j · tendance +4% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Boissons sans alcool",
+      "sku": "BO-001",
+      "product_name": "Coca-Cola 33cl x24",
+      "cadence": "monthly",
+      "suggested_qty": 1018.6,
+      "confidence": 0.91,
+      "reason": "vélocité 30j = 30.9/j · tendance +10% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-001",
+      "product_name": "Huile olive 5L",
+      "cadence": "monthly",
+      "suggested_qty": 990.0,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 30.0/j · tendance -2% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-006",
+      "product_name": "Lentilles vertes 5kg",
+      "cadence": "monthly",
+      "suggested_qty": 870.1,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 26.4/j · tendance -1% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-002",
+      "product_name": "Riz basmati 5kg",
+      "cadence": "monthly",
+      "suggested_qty": 855.8,
+      "confidence": 0.92,
+      "reason": "vélocité 30j = 25.9/j · tendance +9% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Épicerie sèche",
+      "sku": "EP-003",
+      "product_name": "Pâtes penne 5kg",
+      "cadence": "monthly",
+      "suggested_qty": 686.4,
+      "confidence": 0.98,
+      "reason": "vélocité 30j = 20.8/j · tendance +2% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Conserves",
+      "sku": "EP-007",
+      "product_name": "Concentré tomate 4/4 x6",
+      "cadence": "monthly",
+      "suggested_qty": 676.5,
+      "confidence": 0.92,
+      "reason": "vélocité 30j = 20.5/j · tendance +9% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-08",
+      "category": "Conserves",
+      "sku": "EP-008",
+      "product_name": "Tomates pelées 4/4 x6",
+      "cadence": "monthly",
+      "suggested_qty": 484.0,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 14.7/j · tendance -1% vs 90j · DLC long",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Fromage rapé",
+      "sku": "PR-003",
+      "product_name": "Emmental râpé 1kg x6",
+      "cadence": "biweekly",
+      "suggested_qty": 402.5,
+      "confidence": 0.96,
+      "reason": "vélocité 30j = 26.1/j · tendance +5% vs 90j · DLC medium",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Œufs",
+      "sku": "PR-005",
+      "product_name": "Œufs cal. M 30",
+      "cadence": "biweekly",
+      "suggested_qty": 308.0,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 20.0/j · tendance -11% vs 90j · DLC medium",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Fromage à la coupe",
+      "sku": "PR-002",
+      "product_name": "Feta 1kg x4",
+      "cadence": "biweekly",
+      "suggested_qty": 237.2,
+      "confidence": 0.93,
+      "reason": "vélocité 30j = 15.4/j · tendance +8% vs 90j · DLC medium",
+      "priority": 3
+    },
+    {
+      "week_start": "2026-06-01",
+      "category": "Crémerie",
+      "sku": "PR-004",
+      "product_name": "Lait demi-écrémé 1L x12",
+      "cadence": "biweekly",
+      "suggested_qty": 149.4,
+      "confidence": 1.0,
+      "reason": "vélocité 30j = 9.7/j · tendance -2% vs 90j · DLC medium",
+      "priority": 3
+    }
+  ],
+  "narrative": "**Cette semaine, prioritaire :**\n- Commander **140.4** de _Courgettes vrac 10kg_ (weekly, priorité 1)\n- Commander **245.1** de _Persil frais botte x20_ (weekly, priorité 2)\n- Commander **174.8** de _Tomates grappe 5kg_ (weekly, priorité 2)\n- Commander **167.1** de _Salade batavia carton x12_ (weekly, priorité 2)\n- Commander **158.6** de _Yaourt nature 1kg x6_ (weekly, priorité 2)\n\n**À planifier** : 17 actions sur les 2 prochaines semaines (DLC moyenne / longue).",
+  "llm_model_used": null
+}

@@ -1,0 +1,64 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: noyau_db
+    environment:
+      POSTGRES_USER: noyau
+      POSTGRES_PASSWORD: noyau_dev
+      POSTGRES_DB: noyau
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "noyau", "-d", "noyau"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: noyau_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+  api:
+    build: ../backend
+    container_name: noyau_api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://noyau:noyau_dev@db:5432/noyau
+      REDIS_URL: redis://redis:6379/0
+      ENV: dev
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ../backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web:
+    build: ../frontend
+    container_name: noyau_web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+
+volumes:
+  db_data:
+  redis_data:
